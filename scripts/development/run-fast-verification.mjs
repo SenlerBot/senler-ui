@@ -49,7 +49,7 @@ export const selectFastCheckScripts = (
   const shouldAddApiContracts =
     typeof packageScripts["check:api-contracts"] === "string" &&
     !scriptsToRun.includes("check:api-contracts") &&
-    changedFiles.some(isApiContractInput);
+    (changedFiles === null || changedFiles.some(isApiContractInput));
   if (!shouldAddApiContracts) return scriptsToRun;
 
   const typeCheckIndex = scriptsToRun.findIndex((script) =>
@@ -84,7 +84,14 @@ const runFastVerification = async () => {
     process.exit(2);
   }
 
-  const changedFiles =
+  const source = process.env.FRONTEND_VERIFICATION_SOURCE ?? "checkout";
+  if (!["checkout", "archive"].includes(source)) {
+    process.stderr.write("FRONTEND_VERIFICATION_SOURCE must be checkout or archive\n");
+    process.exit(2);
+  }
+  // Release images contain an immutable source archive, without Git metadata.
+  // Unknown changes require the API contract check; they never mean no changes.
+  const changedFiles = source === "archive" ? null :
     typeof packageJson.scripts?.["check:api-contracts"] === "string"
       ? [
           ...readGitFiles(repoRoot, ["diff", "--name-only", "HEAD"]),
