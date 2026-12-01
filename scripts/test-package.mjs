@@ -40,7 +40,16 @@ const buttonHtml = renderToStaticMarkup(createElement(ui.Button, null, 'Save'))
 assert.match(buttonHtml, /^<button/u)
 assert.match(buttonHtml, />Save<\/button>$/u)
 
-const appShellTypes = readFileSync(new URL('../dist/layout/app-shell.d.ts', import.meta.url), 'utf8')
+const appShellEntryTypes = readFileSync(new URL('../dist/app-shell.d.ts', import.meta.url), 'utf8')
+assert.match(appShellEntryTypes, /export \* from ['"]\.\/layout\/app-shell['"]/u)
+
+const appShellExports = readFileSync(new URL('../dist/layout/app-shell.d.ts', import.meta.url), 'utf8')
+for (const name of ['AppShellProps', 'AppShellNavigationGroup', 'AppSidebarProps', 'AppSidebarDensity', 'AppSidebarGroupTriggerBehavior']) {
+  assert.match(appShellExports, new RegExp(`export \\{ type ${name} \\} from ['"]\\./app-shell/types['"]`, 'u'))
+}
+assert.doesNotMatch(appShellExports, /AppSidebarDisclosureBehavior/u)
+
+const appShellTypes = readFileSync(new URL('../dist/layout/app-shell/types.d.ts', import.meta.url), 'utf8')
 assert.match(appShellTypes, /density\?: AppSidebarDensity/u)
 assert.match(appShellTypes, /mobileSidebarOpen\?: boolean/u)
 assert.match(appShellTypes, /onExpandedChange\?: \(expanded: boolean\) => void/u)
