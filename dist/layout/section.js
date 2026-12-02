@@ -1,18 +1,18 @@
 import { cn as e } from "../lib/utils/cn.js";
-import { jsx as t } from "react/jsx-runtime";
-import { cva as n } from "class-variance-authority";
+import { cva as t } from "class-variance-authority";
+import { jsx as n } from "react/jsx-runtime";
 // src/layout/section.tsx
-var r = n("", {
+var r = t("", {
 	variants: { border: {
 		true: "border border-border rounded-lg",
 		false: ""
 	} },
 	defaultVariants: { border: !1 }
 });
-function i({ border: n, className: i, ...a }) {
-	return /* @__PURE__ */ t("section", {
+function i({ border: t, className: i, ...a }) {
+	return /* @__PURE__ */ n("section", {
 		className: e(r({
-			border: n,
+			border: t,
 			className: i
 		})),
 		...a

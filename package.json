@@ -1,6 +1,6 @@
 {
   "name": "@senlerio/ui",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "private": false,
   "type": "module",
   "description": "Senler React 19 UI component library with shared styles, atoms, layout primitives, forms, and overlays",
@@ -14,7 +14,7 @@
   },
   "homepage": "https://ui.senler.io",
   "engines": {
-    "node": ">=24 <25"
+    "node": "^24.0.0 || ^26.0.0"
   },
   "sideEffects": [
     "./dist/browser-compat.js",
@@ -165,36 +165,36 @@
     "@radix-ui/react-slot": "^1.5.0",
     "@radix-ui/react-tabs": "^1.2.1",
     "@radix-ui/react-tooltip": "^1.4.1",
-    "browserslist": "^4.29.5",
+    "browserslist": "^4.29.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "next-themes": "^0.4.6",
     "react-day-picker": "^10.0.2",
     "react-select": "^5.10.2",
     "sonner": "^2.0.8",
-    "tailwind-merge": "^3.7.0",
+    "tailwind-merge": "^3.7.2",
     "web-streams-polyfill": "^4.5.1"
   },
   "devDependencies": {
-    "@babel/parser": "7.29.14",
-    "@playwright/test": "1.65.0",
+    "@babel/parser": "7.29.15",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "get-tsconfig": "4.14.3",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "lightningcss": "^1.33.0",
-    "lucide-react": "1.72.0",
-    "postcss": "^8.5.32",
+    "lucide-react": "1.85.0",
+    "postcss": "^8.5.34",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   }
 }

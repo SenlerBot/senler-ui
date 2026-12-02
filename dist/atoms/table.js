@@ -1,5 +1,5 @@
-import { cn as e } from "../lib/utils/cn.js";
 import "react";
+import { cn as e } from "../lib/utils/cn.js";
 import { jsx as t } from "react/jsx-runtime";
 // src/atoms/table.tsx
 function n({ className: n, ...r }) {

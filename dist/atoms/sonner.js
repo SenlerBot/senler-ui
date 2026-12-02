@@ -1,14 +1,14 @@
-import { jsx as e } from "react/jsx-runtime";
-import { useTheme as t } from "next-themes";
-import { Toaster as n, toast as r } from "sonner";
+import { useTheme as e } from "next-themes";
+import { Toaster as t, toast as n } from "sonner";
+import { jsx as r } from "react/jsx-runtime";
 // src/atoms/sonner.tsx
-function i(r) {
-	let { resolvedTheme: i } = t();
-	return /* @__PURE__ */ e(n, {
+function i(n) {
+	let { resolvedTheme: i } = e();
+	return /* @__PURE__ */ r(t, {
 		theme: i === "dark" ? "dark" : "light",
 		className: "toaster group",
 		closeButton: !1,
-		...r
+		...n
 	});
 }
-export { i as Toaster, r as toast };
+export { i as Toaster, n as toast };

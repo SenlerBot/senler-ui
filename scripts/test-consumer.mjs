@@ -48,7 +48,7 @@ try {
 
   // Install only the packed library and this standalone fixture. No workspace
   // aliases, source checkout dependencies, or prepack rebuild are involved.
-  run('npm', ['install', '--include=optional', '--no-audit', '--fund=false']);
+  run('npm', ['install', '--engine-strict', '--include=optional', '--no-audit', '--fund=false']);
   const installed = join(consumer, 'node_modules/@senlerio/ui');
   assert.equal(realpathSync(installed), installed, 'Consumer must use the installed tarball');
   assert.equal(existsSync(join(installed, 'src')), false, 'Packed library must not expose its source tree');

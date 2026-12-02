@@ -1,12 +1,12 @@
-import { cn as e } from "../lib/utils/cn.js";
-import { Loader2Icon as t } from "lucide-react";
+import { Loader2Icon as e } from "lucide-react";
+import { cn as t } from "../lib/utils/cn.js";
 import { jsx as n } from "react/jsx-runtime";
 // src/atoms/spinner.tsx
 function r({ className: r, "aria-label": i = "Loading", ...a }) {
-	return /* @__PURE__ */ n(t, {
+	return /* @__PURE__ */ n(e, {
 		role: "status",
 		"aria-label": i,
-		className: e("size-4 animate-spin text-primary", r),
+		className: t("size-4 animate-spin text-primary", r),
 		...a
 	});
 }

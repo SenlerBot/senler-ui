@@ -1,7 +1,7 @@
-import { cn as e } from "../lib/utils/cn.js";
 import "react";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
-import * as r from "@radix-ui/react-avatar";
+import * as e from "@radix-ui/react-avatar";
+import { cn as t } from "../lib/utils/cn.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
 // src/atoms/avatar.tsx
 var i = {
 	xs: "size-5 text-[10px]",
@@ -52,17 +52,17 @@ function d(e) {
 	let t = e?.trim();
 	return t ? Array.from(t)[0]?.toLocaleUpperCase() ?? "?" : "?";
 }
-function f({ className: n, size: o = "sm", shape: s = "circle", ...c }) {
-	return /* @__PURE__ */ t(r.Root, {
+function f({ className: r, size: o = "sm", shape: s = "circle", ...c }) {
+	return /* @__PURE__ */ n(e.Root, {
 		"data-slot": "avatar",
-		className: e("relative flex shrink-0 overflow-hidden", i[o], a[s], n),
+		className: t("relative flex shrink-0 overflow-hidden", i[o], a[s], r),
 		...c
 	});
 }
-function p({ className: n, src: i, alt: a, referrerPolicy: o = "no-referrer", loading: s = "lazy", ...c }) {
-	return /* @__PURE__ */ t(r.Image, {
+function p({ className: r, src: i, alt: a, referrerPolicy: o = "no-referrer", loading: s = "lazy", ...c }) {
+	return /* @__PURE__ */ n(e.Image, {
 		"data-slot": "avatar-image",
-		className: e("aspect-square size-full object-cover", n),
+		className: t("aspect-square size-full object-cover", r),
 		src: i ?? void 0,
 		alt: a,
 		referrerPolicy: o,
@@ -70,35 +70,35 @@ function p({ className: n, src: i, alt: a, referrerPolicy: o = "no-referrer", lo
 		...c
 	});
 }
-function m({ className: n, ...i }) {
-	return /* @__PURE__ */ t(r.Fallback, {
+function m({ className: r, ...i }) {
+	return /* @__PURE__ */ n(e.Fallback, {
 		"data-slot": "avatar-fallback",
-		className: e("flex size-full items-center justify-center rounded-[inherit] bg-muted font-semibold text-muted-foreground select-none", n),
+		className: t("flex size-full items-center justify-center rounded-[inherit] bg-muted font-semibold text-muted-foreground select-none", r),
 		...i
 	});
 }
-function h({ src: r, alt: i, name: a, colorKey: o, fallback: l, fallbackIcon: h, imageClassName: g, fallbackClassName: _, wrapperClassName: v, badge: y, badgeClassName: b, badgePosition: x = "bottom-right", size: S = "sm", shape: C = "circle", className: w, title: T, ...E }) {
-	let D = i ?? a ?? "", O = o ?? a ?? i, k = l ?? h ?? d(a ?? i), A = /* @__PURE__ */ n(f, {
+function h({ src: e, alt: i, name: a, colorKey: o, fallback: l, fallbackIcon: h, imageClassName: g, fallbackClassName: _, wrapperClassName: v, badge: y, badgeClassName: b, badgePosition: x = "bottom-right", size: S = "sm", shape: C = "circle", className: w, title: T, ...E }) {
+	let D = i ?? a ?? "", O = o ?? a ?? i, k = l ?? h ?? d(a ?? i), A = /* @__PURE__ */ r(f, {
 		className: w,
 		size: S,
 		shape: C,
 		title: T ?? a ?? i ?? void 0,
 		...E,
-		children: [/* @__PURE__ */ t(p, {
-			src: r,
+		children: [/* @__PURE__ */ n(p, {
+			src: e,
 			alt: D,
 			className: g
-		}), /* @__PURE__ */ t(m, {
-			className: e(u(O), _),
+		}), /* @__PURE__ */ n(m, {
+			className: t(u(O), _),
 			children: k
 		})]
 	});
-	return y ? /* @__PURE__ */ n("span", {
+	return y ? /* @__PURE__ */ r("span", {
 		"data-slot": "avatar-wrapper",
-		className: e("relative inline-flex shrink-0", v),
-		children: [A, /* @__PURE__ */ t("span", {
+		className: t("relative inline-flex shrink-0", v),
+		children: [A, /* @__PURE__ */ n("span", {
 			"data-slot": "avatar-badge",
-			className: e("absolute z-10 flex items-center justify-center rounded-full ring-2 ring-background", c[S], s[x], b),
+			className: t("absolute z-10 flex items-center justify-center rounded-full ring-2 ring-background", c[S], s[x], b),
 			children: y
 		})]
 	}) : A;

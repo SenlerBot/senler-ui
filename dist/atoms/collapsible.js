@@ -1,24 +1,24 @@
-import { cn as e } from "../lib/utils/cn.js";
-import { jsx as t } from "react/jsx-runtime";
-import * as n from "@radix-ui/react-collapsible";
+import * as e from "@radix-ui/react-collapsible";
+import { cn as t } from "../lib/utils/cn.js";
+import { jsx as n } from "react/jsx-runtime";
 // src/atoms/collapsible.tsx
-function r({ ...e }) {
-	return /* @__PURE__ */ t(n.Root, {
+function r({ ...t }) {
+	return /* @__PURE__ */ n(e.Root, {
 		"data-slot": "collapsible",
-		...e
+		...t
 	});
 }
 function i({ className: r, ...i }) {
-	return /* @__PURE__ */ t(n.CollapsibleTrigger, {
+	return /* @__PURE__ */ n(e.CollapsibleTrigger, {
 		"data-slot": "collapsible-trigger",
-		className: e("cursor-pointer", r),
+		className: t("cursor-pointer", r),
 		...i
 	});
 }
-function a({ ...e }) {
-	return /* @__PURE__ */ t(n.CollapsibleContent, {
+function a({ ...t }) {
+	return /* @__PURE__ */ n(e.CollapsibleContent, {
 		"data-slot": "collapsible-content",
-		...e
+		...t
 	});
 }
 export { r as Collapsible, a as CollapsibleContent, i as CollapsibleTrigger };

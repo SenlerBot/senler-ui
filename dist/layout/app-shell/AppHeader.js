@@ -1,17 +1,17 @@
 "use client";
-import { Button as e } from "../../atoms/button.js";
-import { cn as t } from "../../lib/utils/cn.js";
-import { getLabels as n } from "./navigation.js";
-import * as r from "react";
-import { ChevronRightIcon as i, MenuIcon as a } from "lucide-react";
+import * as e from "react";
+import { ChevronRightIcon as t, MenuIcon as n } from "lucide-react";
+import { Button as r } from "../../atoms/button.js";
+import { cn as i } from "../../lib/utils/cn.js";
+import { getLabels as a } from "./navigation.js";
 import { jsx as o, jsxs as s } from "react/jsx-runtime";
 // src/layout/app-shell/AppHeader.tsx
-function c({ breadcrumbs: e, renderLink: n }) {
+function c({ breadcrumbs: n, renderLink: r }) {
 	return /* @__PURE__ */ o("div", {
 		className: "flex min-w-0 flex-1 items-center gap-1 overflow-hidden",
-		children: e.map((a, c) => {
-			let l = c !== e.length - 1 && !!a.href && !!n, u = t("text-[13px] font-medium leading-4 whitespace-nowrap text-foreground transition-colors", l && "cursor-pointer hover:text-primary");
-			return /* @__PURE__ */ s(r.Fragment, { children: [c > 0 ? /* @__PURE__ */ o(i, { className: "size-4 shrink-0 text-muted-foreground" }) : null, l && a.href ? n({
+		children: n.map((a, c) => {
+			let l = c !== n.length - 1 && !!a.href && !!r, u = i("text-[13px] font-medium leading-4 whitespace-nowrap text-foreground transition-colors", l && "cursor-pointer hover:text-primary");
+			return /* @__PURE__ */ s(e.Fragment, { children: [c > 0 ? /* @__PURE__ */ o(t, { className: "size-4 shrink-0 text-muted-foreground" }) : null, l && a.href ? r({
 				breadcrumb: a,
 				href: a.href,
 				className: u,
@@ -26,27 +26,27 @@ function c({ breadcrumbs: e, renderLink: n }) {
 		})
 	});
 }
-function l({ title: r, breadcrumbs: i, actions: l, renderLink: u, labels: d, onSidebarOpen: f, className: p, ...m }) {
-	let h = n(d);
+function l({ title: e, breadcrumbs: t, actions: l, renderLink: u, labels: d, onSidebarOpen: f, className: p, ...m }) {
+	let h = a(d);
 	return /* @__PURE__ */ s("header", {
 		"data-slot": "app-header",
-		className: t("shrink-0 border-b border-border bg-background", p),
+		className: i("shrink-0 border-b border-border bg-background", p),
 		...m,
 		children: [/* @__PURE__ */ s("div", {
 			className: "flex h-14 min-w-0 items-center gap-2 px-4 md:hidden",
 			children: [
-				f ? /* @__PURE__ */ o(e, {
+				f ? /* @__PURE__ */ o(r, {
 					type: "button",
 					variant: "ghost",
 					size: "icon",
 					"aria-label": h.openSidebar,
 					title: h.openSidebar,
 					onClick: f,
-					children: /* @__PURE__ */ o(a, {})
+					children: /* @__PURE__ */ o(n, {})
 				}) : null,
-				r ? /* @__PURE__ */ o("span", {
+				e ? /* @__PURE__ */ o("span", {
 					className: "min-w-0 flex-1 truncate text-sm font-semibold text-foreground",
-					children: r
+					children: e
 				}) : null,
 				l ? /* @__PURE__ */ o("div", {
 					className: "ml-auto flex shrink-0 items-center gap-1",
@@ -55,14 +55,14 @@ function l({ title: r, breadcrumbs: i, actions: l, renderLink: u, labels: d, onS
 			]
 		}), /* @__PURE__ */ s("div", {
 			className: "hidden h-14 min-w-0 items-center gap-2 px-4 md:flex",
-			children: [i?.length ? /* @__PURE__ */ o(c, {
-				breadcrumbs: i,
+			children: [t?.length ? /* @__PURE__ */ o(c, {
+				breadcrumbs: t,
 				renderLink: u
 			}) : /* @__PURE__ */ o("div", {
 				className: "min-w-0 flex-1",
-				children: r ? /* @__PURE__ */ o("p", {
+				children: e ? /* @__PURE__ */ o("p", {
 					className: "truncate text-[13px] font-medium leading-4 text-foreground",
-					children: r
+					children: e
 				}) : null
 			}), l ? /* @__PURE__ */ o("div", {
 				className: "ml-auto flex shrink-0 items-center gap-2",

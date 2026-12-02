@@ -1,28 +1,28 @@
-import { cn as e } from "../lib/utils/cn.js";
-import { Img as t } from "./image.js";
-import * as n from "react";
-import { ImageIcon as r } from "lucide-react";
-import { jsx as i } from "react/jsx-runtime";
-import { cva as a } from "class-variance-authority";
+import * as e from "react";
+import { cva as t } from "class-variance-authority";
+import { cn as n } from "../lib/utils/cn.js";
+import { Img as r } from "./image.js";
+import { ImageIcon as i } from "lucide-react";
+import { jsx as a } from "react/jsx-runtime";
 // src/atoms/image-preview.tsx
-var o = a("flex justify-center items-center overflow-hidden bg-muted border border-border rounded-md", {
+var o = t("flex justify-center items-center overflow-hidden bg-muted border border-border rounded-md", {
 	variants: { variant: {
 		banner: "min-h-[140px] w-full",
 		icon: "w-20 h-20"
 	} },
 	defaultVariants: { variant: "banner" }
-}), s = n.forwardRef(({ className: n, variant: a, src: s, alt: c = "Preview", ...l }, u) => /* @__PURE__ */ i("div", {
+}), s = e.forwardRef(({ className: e, variant: t, src: s, alt: c = "Preview", ...l }, u) => /* @__PURE__ */ a("div", {
 	ref: u,
-	className: e(o({
-		variant: a,
-		className: n
+	className: n(o({
+		variant: t,
+		className: e
 	})),
 	...l,
-	children: s ? /* @__PURE__ */ i(t, {
+	children: s ? /* @__PURE__ */ a(r, {
 		src: s,
 		className: "h-full w-full object-cover",
 		alt: c
-	}) : /* @__PURE__ */ i(r, { className: "h-6 w-6 text-muted-foreground" })
+	}) : /* @__PURE__ */ a(i, { className: "h-6 w-6 text-muted-foreground" })
 }));
 s.displayName = "ImagePreview";
 export { s as ImagePreview, o as imagePreviewVariants };

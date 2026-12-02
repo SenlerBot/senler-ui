@@ -1,21 +1,21 @@
-import { cn as e } from "../lib/utils/cn.js";
 import "react";
-import { jsx as t } from "react/jsx-runtime";
-import { Highlight as n } from "prism-react-renderer";
+import { Highlight as e } from "prism-react-renderer";
+import { cn as t } from "../lib/utils/cn.js";
+import { jsx as n } from "react/jsx-runtime";
 // src/atoms/code.tsx
 function r({ theme: r = i, language: a = "json", code: o = "", ...s }) {
-	return /* @__PURE__ */ t(n, {
+	return /* @__PURE__ */ n(e, {
 		code: o,
 		language: a,
 		theme: r,
 		...s,
-		children: ({ className: n, style: r, tokens: i, getLineProps: a, getTokenProps: o }) => /* @__PURE__ */ t("pre", {
-			className: e(n, "p-4 overflow-auto rounded-lg bg-muted/50", "font-mono text-sm leading-relaxed"),
+		children: ({ className: e, style: r, tokens: i, getLineProps: a, getTokenProps: o }) => /* @__PURE__ */ n("pre", {
+			className: t(e, "p-4 overflow-auto rounded-lg bg-muted/50", "font-mono text-sm leading-relaxed"),
 			style: r,
-			children: i.map((e, n) => /* @__PURE__ */ t("div", {
+			children: i.map((e, t) => /* @__PURE__ */ n("div", {
 				...a({ line: e }),
-				children: e.map((e, r) => /* @__PURE__ */ t("span", { ...o({ token: e }) }, `token-${n}-${r}`))
-			}, `line-${n}`))
+				children: e.map((e, r) => /* @__PURE__ */ n("span", { ...o({ token: e }) }, `token-${t}-${r}`))
+			}, `line-${t}`))
 		})
 	});
 }

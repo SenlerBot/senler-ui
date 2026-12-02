@@ -1,9 +1,9 @@
-import { cn as e } from "../lib/utils/cn.js";
+import { cva as e } from "class-variance-authority";
 import "react";
-import { jsx as t } from "react/jsx-runtime";
-import { cva as n } from "class-variance-authority";
+import { cn as t } from "../lib/utils/cn.js";
+import { jsx as n } from "react/jsx-runtime";
 // src/atoms/svg-icon.tsx
-var r = n("select-none inline-flex flex-shrink-0 align-middle w-full h-full", {
+var r = e("select-none inline-flex flex-shrink-0 align-middle w-full h-full", {
 	variants: {
 		color: {
 			none: "text-inherit [&>svg]:text-inherit",
@@ -23,12 +23,12 @@ var r = n("select-none inline-flex flex-shrink-0 align-middle w-full h-full", {
 		color: "secondary"
 	}
 });
-function i({ className: n, color: i, size: a, children: o, ...s }) {
-	return /* @__PURE__ */ t("span", {
-		className: e(r({
+function i({ className: e, color: i, size: a, children: o, ...s }) {
+	return /* @__PURE__ */ n("span", {
+		className: t(r({
 			color: i,
 			size: a,
-			className: n
+			className: e
 		}), "[&>svg]:w-full [&>svg]:h-full [&>svg]:min-w-full [&>svg]:min-h-full"),
 		...s,
 		children: o

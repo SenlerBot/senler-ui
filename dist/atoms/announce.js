@@ -1,10 +1,10 @@
-import { cn as e } from "../lib/utils/cn.js";
 import "react";
-import { jsx as t } from "react/jsx-runtime";
-import { cva as n } from "class-variance-authority";
-import * as r from "@radix-ui/react-announce";
+import * as e from "@radix-ui/react-announce";
+import { cva as t } from "class-variance-authority";
+import { cn as n } from "../lib/utils/cn.js";
+import { jsx as r } from "react/jsx-runtime";
 // src/atoms/announce.tsx
-var i = n("rounded-md text-sm/4 font-medium", {
+var i = t("rounded-md text-sm/4 font-medium", {
 	variants: {
 		color: {
 			grey: "bg-secondary",
@@ -17,14 +17,14 @@ var i = n("rounded-md text-sm/4 font-medium", {
 		size: "small"
 	}
 });
-function a({ className: n, color: a, size: o, asChild: s = !1, ...c }) {
-	return /* @__PURE__ */ t(r.Root, {
+function a({ className: t, color: a, size: o, asChild: s = !1, ...c }) {
+	return /* @__PURE__ */ r(e.Root, {
 		asChild: s,
 		"data-slot": "announce",
-		className: e(i({
+		className: n(i({
 			color: a,
 			size: o,
-			className: n
+			className: t
 		})),
 		...c
 	});

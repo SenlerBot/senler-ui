@@ -1,8 +1,8 @@
-import { SENLER_BROWSER_COMPATIBILITY_BROWSERS as e } from "./browser-support.js";
-import t from "browserslist";
-import { Features as n, browserslistToTargets as r, transform as i } from "lightningcss";
+import e from "browserslist";
+import { Features as t, browserslistToTargets as n, transform as r } from "lightningcss";
+import { SENLER_BROWSER_COMPATIBILITY_BROWSERS as i } from "./browser-support.js";
 // src/vite-css-compat.ts
-var a = [...e], o = n.Colors | n.LogicalProperties | n.Selectors | n.VendorPrefixes, s = /-[A-Za-z0-9_-]{8}(?=\.css$)/, c = "@supports not (color: color-mix(in lab, red, red))", l = /^@supports\s+not\s*\(\s*color\s*:\s*color-mix\(in\s+lab\s*,\s*red\s*,\s*red\s*\)\s*\)$/, u = "--senler-ui-color-mix-fallback-generated", d = /* @__PURE__ */ new Map(), f = (e, t) => {
+var a = [...i], o = t.Colors | t.LogicalProperties | t.Selectors | t.VendorPrefixes, s = /-[A-Za-z0-9_-]{8}(?=\.css$)/, c = "@supports not (color: color-mix(in lab, red, red))", l = /^@supports\s+not\s*\(\s*color\s*:\s*color-mix\(in\s+lab\s*,\s*red\s*,\s*red\s*\)\s*\)$/, u = "--senler-ui-color-mix-fallback-generated", d = /* @__PURE__ */ new Map(), f = (e, t) => {
 	let n = 0;
 	for (let r = t - 1; r >= 0 && e[r] === "\\"; --r) n += 1;
 	return n % 2 == 1;
@@ -157,29 +157,29 @@ var a = [...e], o = n.Colors | n.LogicalProperties | n.Selectors | n.VendorPrefi
 	let n = t[1].replace(/\s*\/\s*[^, ]+$/, "").split(/(?:\s*,\s*)|\s+/).filter(Boolean);
 	return n.length < 3 ? null : T(Number(n[0].replace(/deg$/i, "")), Number(n[1].replace("%", "")), Number(n[2].replace("%", "")));
 }, D = (e) => {
-	let t = e.trim().toLowerCase();
-	if (t === "transparent") return {
+	let n = e.trim().toLowerCase();
+	if (n === "transparent") return {
 		red: 0,
 		green: 0,
 		blue: 0
 	};
-	let r = d.get(t);
-	if (r !== void 0) return r;
+	let i = d.get(n);
+	if (i !== void 0) return i;
 	try {
-		let e = i({
+		let e = r({
 			filename: "senler-static-color.css",
-			code: new TextEncoder().encode(`.color{color:color-mix(in srgb,${t} 50%,transparent)}`),
+			code: new TextEncoder().encode(`.color{color:color-mix(in srgb,${n} 50%,transparent)}`),
 			minify: !0,
 			targets: { chrome: 0 },
-			include: n.Colors
-		}), r = new TextDecoder().decode(e.code).match(/rgba\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,/), a = r ? {
-			red: b(Number(r[1])),
-			green: b(Number(r[2])),
-			blue: b(Number(r[3]))
+			include: t.Colors
+		}), i = new TextDecoder().decode(e.code).match(/rgba\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,/), a = i ? {
+			red: b(Number(i[1])),
+			green: b(Number(i[2])),
+			blue: b(Number(i[3]))
 		} : null;
-		return d.set(t, a), a;
+		return d.set(n, a), a;
 	} catch {
-		return d.set(t, null), null;
+		return d.set(n, null), null;
 	}
 }, O = (e, t, n = /* @__PURE__ */ new Set()) => {
 	if (!e) return null;
@@ -236,7 +236,7 @@ var a = [...e], o = n.Colors | n.LogicalProperties | n.Selectors | n.VendorPrefi
 		let t = O(r.get(e), r), n = O(a.get(e), a);
 		return n !== null && !N(t, n);
 	})), p = L(l);
-	return !d && !f && !p ? t : R(t, `${c}{${`:root,:host{${u}:1${d ? `;${d}` : ""}}`}${f ? `.dark{${f}}` : ""}${p}}`);
+	return !d && !f && !p ? t : R(t, `${c}{:root,:host{${u}:1${d ? `;${d}` : ""}}${f ? `.dark{${f}}` : ""}${p}}`);
 }, B = (e) => e.replace(/(--tw-gradient-position:[^;{}]*?)\s+in\s+oklab(?=[;{}])/g, "$1"), V = (e) => z(B(y(e))), H = (e, t) => {
 	let n = G(t);
 	return s.test(e) ? e.replace(s, `-${n}`) : e.replace(/\.css$/, `-${n}.css`);
@@ -250,14 +250,14 @@ var a = [...e], o = n.Colors | n.LogicalProperties | n.Selectors | n.VendorPrefi
 }, W = (e, t) => {
 	if (e) for (let [n, r] of t) e.delete(n) && e.add(r);
 }, G = (e) => {
-	let t = 2166136261;
+	let t = 0x811c9dc5;
 	for (let n = 0; n < e.length; n += 1) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return (t >>> 0).toString(16).padStart(8, "0");
-}, K = (e = {}) => t(e.browsers ?? a), q = (e) => r(K(e)), J = (e, t, n = {}, r = !0) => {
-	let a = i({
+}, K = (t = {}) => e(t.browsers ?? a), q = (e) => n(K(e)), J = (e, t, n = {}, i = !0) => {
+	let a = r({
 		filename: t,
 		code: new TextEncoder().encode(V(e)),
-		minify: r,
+		minify: i,
 		targets: q(n),
 		include: o,
 		errorRecovery: !0

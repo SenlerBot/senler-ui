@@ -1,10 +1,10 @@
-import { cn as e } from "../lib/utils/cn.js";
-import * as t from "react";
+import * as e from "react";
+import { cn as t } from "../lib/utils/cn.js";
 import { jsx as n } from "react/jsx-runtime";
 // src/atoms/label.tsx
-var r = t.forwardRef(({ className: t, ...r }, i) => /* @__PURE__ */ n("label", {
+var r = e.forwardRef(({ className: e, ...r }, i) => /* @__PURE__ */ n("label", {
 	ref: i,
-	className: e("block font-medium text-foreground", t),
+	className: t("block font-medium text-foreground", e),
 	...r
 }));
 r.displayName = "Label";

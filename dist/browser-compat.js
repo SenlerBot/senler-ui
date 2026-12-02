@@ -1,5 +1,5 @@
-import { SENLER_BROWSER_COMPATIBILITY_BROWSERS as e, SENLER_JS_COMPATIBILITY_TARGET as t } from "./browser-support.js";
-import { ByteLengthQueuingStrategy as n, CountQueuingStrategy as r, ReadableStream as i, TransformStream as a, WritableStream as o } from "web-streams-polyfill";
+import { ByteLengthQueuingStrategy as e, CountQueuingStrategy as t, ReadableStream as n, TransformStream as r, WritableStream as i } from "web-streams-polyfill";
+import { SENLER_BROWSER_COMPATIBILITY_BROWSERS as a, SENLER_JS_COMPATIBILITY_TARGET as o } from "./browser-support.js";
 // src/browser-compat.ts
 var s = (e, t) => {
 	Reflect.has(globalThis, e) || Reflect.defineProperty(globalThis, e, {
@@ -72,11 +72,11 @@ var s = (e, t) => {
 		value: (e, t) => Object.prototype.hasOwnProperty.call(e, t),
 		configurable: !0,
 		writable: !0
-	}), s("ReadableStream", i), s("WritableStream", o), s("ByteLengthQueuingStrategy", n), s("CountQueuingStrategy", r), s("TransformStream", Reflect.has(globalThis, "ReadableStream") && Reflect.has(globalThis, "WritableStream") ? l : a), Reflect.has(globalThis, "TextEncoder") && s("TextEncoderStream", u), Reflect.has(globalThis, "TextDecoder") && s("TextDecoderStream", d);
+	}), s("ReadableStream", n), s("WritableStream", i), s("ByteLengthQueuingStrategy", e), s("CountQueuingStrategy", t), s("TransformStream", Reflect.has(globalThis, "ReadableStream") && Reflect.has(globalThis, "WritableStream") ? l : r), Reflect.has(globalThis, "TextEncoder") && s("TextEncoderStream", u), Reflect.has(globalThis, "TextDecoder") && s("TextDecoderStream", d);
 }, p = (e, t) => {
 	if (!e.includes("AppleWebKit/")) return;
 	let n = e.match(/(?:iPhone|CPU) OS (\d+)[._](\d+)/), r = /(?:Chrome|Chromium|Edg|OPR|Android)/.test(e) ? null : e.match(/Version\/(\d+)\.(\d+).*Safari\//), i = n ?? r;
 	i?.[1] === "16" && Number(i[2]) < 4 && t.setAttribute("data-senler-font-optical-sizing", "fixed");
 };
 f(), typeof document < "u" && typeof navigator < "u" && p(navigator.userAgent, document.documentElement);
-export { e as SENLER_BROWSER_COMPATIBILITY_BROWSERS, t as SENLER_JS_COMPATIBILITY_TARGET, f as installBrowserCompatibilityPolyfills, p as installBrowserFontCompatibility };
+export { a as SENLER_BROWSER_COMPATIBILITY_BROWSERS, o as SENLER_JS_COMPATIBILITY_TARGET, f as installBrowserCompatibilityPolyfills, p as installBrowserFontCompatibility };

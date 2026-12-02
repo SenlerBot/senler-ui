@@ -1,25 +1,25 @@
-import { literalKeys as e } from "../lib/literal-keys.js";
-import { AI_KIND as t, getAiLabelFallback as n } from "../lib/ai-auto-attributes.js";
-import { cn as r } from "../lib/utils/cn.js";
-import * as i from "react";
-import { Fragment as a, jsx as o, jsxs as s } from "react/jsx-runtime";
-import { cva as c } from "class-variance-authority";
+import * as e from "react";
+import { cva as t } from "class-variance-authority";
+import { literalKeys as n } from "../lib/literal-keys.js";
+import { AI_KIND as r, getAiLabelFallback as i } from "../lib/ai-auto-attributes.js";
+import { cn as a } from "../lib/utils/cn.js";
+import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
 // src/atoms/switch.tsx
 var l = {
 	xs: "h-3.5 w-5.5 p-0.5",
 	tiny: "h-4 w-[26px] p-0.5",
 	small: "h-5 w-7.5 p-0.75"
-}, u = e(l), d = {
+}, u = n(l), d = {
 	size: "small",
 	value: "on"
 }, f = {
 	xs: "size-2.5 data-[state=checked]:translate-x-2",
 	tiny: "size-3 data-[state=checked]:translate-x-2.5",
 	small: "size-4 data-[state=checked]:translate-x-2"
-}, p = c("peer inline-flex cursor-pointer shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50", {
+}, p = t("peer inline-flex cursor-pointer shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50", {
 	variants: { size: l },
 	defaultVariants: { size: d.size }
-}), m = c("pointer-events-none block rounded-full ring-0 transition-transform", {
+}), m = t("pointer-events-none block rounded-full ring-0 transition-transform", {
 	variants: { size: f },
 	defaultVariants: { size: d.size }
 }), h = {
@@ -34,8 +34,8 @@ var l = {
 function g(e) {
 	return e ? "checked" : "unchecked";
 }
-var _ = i.forwardRef(({ checked: e, defaultChecked: c = !1, onCheckedChange: l, disabled: u = !1, required: f = !1, name: _, value: v = d.value, form: y, className: b, size: x, onClick: S, "aria-label": C, title: w, "data-ai-kind": T, "data-ai-label": E, ...D }, O) => {
-	let k = e !== void 0, [A, j] = i.useState(c), M = e ?? A, N = g(M), P = !!_ || f || !!y, F = n(E, typeof C == "string" ? C : void 0, typeof w == "string" ? w : void 0, void 0, _), I = i.useCallback((e) => {
+var _ = e.forwardRef(({ checked: t, defaultChecked: n = !1, onCheckedChange: l, disabled: u = !1, required: f = !1, name: _, value: v = d.value, form: y, className: b, size: x, onClick: S, "aria-label": C, title: w, "data-ai-kind": T, "data-ai-label": E, ...D }, O) => {
+	let k = t !== void 0, [A, j] = e.useState(n), M = t ?? A, N = g(M), P = !!_ || f || !!y, F = i(E, typeof C == "string" ? C : void 0, typeof w == "string" ? w : void 0, void 0, _), I = e.useCallback((e) => {
 		if (S?.(e), e.defaultPrevented || u) return;
 		let t = !M;
 		k || j(t), l?.(t);
@@ -46,7 +46,7 @@ var _ = i.forwardRef(({ checked: e, defaultChecked: c = !1, onCheckedChange: l, 
 		l,
 		S
 	]);
-	return /* @__PURE__ */ s(a, { children: [/* @__PURE__ */ o("button", {
+	return /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("button", {
 		...D,
 		ref: O,
 		type: "button",
@@ -55,24 +55,24 @@ var _ = i.forwardRef(({ checked: e, defaultChecked: c = !1, onCheckedChange: l, 
 		"aria-required": f,
 		disabled: u,
 		"data-slot": "switch",
-		"data-ai-kind": T ?? t.field,
+		"data-ai-kind": T ?? r.field,
 		"data-ai-label": F,
 		"data-state": N,
 		"data-disabled": u ? "" : void 0,
 		"aria-label": C,
 		title: w,
-		className: r(p({
+		className: a(p({
 			size: x,
 			className: b
 		}), "bg-input", "focus-visible:border-ring focus-visible:ring-ring/50", "hover:bg-muted", "focus:bg-muted", "data-[state=checked]:bg-primary", "data-[state=checked]:hover:bg-primary/90", "data-[state=checked]:focus:bg-primary/90"),
 		onClick: I,
-		children: /* @__PURE__ */ o("span", {
+		children: /* @__PURE__ */ s("span", {
 			"data-slot": "switch-thumb",
 			"data-state": N,
 			"data-disabled": u ? "" : void 0,
-			className: r(m({ size: x }), "bg-background shadow-md", "data-[state=unchecked]:translate-x-0")
+			className: a(m({ size: x }), "bg-background shadow-md", "data-[state=unchecked]:translate-x-0")
 		})
-	}), P ? /* @__PURE__ */ o("input", {
+	}), P ? /* @__PURE__ */ s("input", {
 		"aria-hidden": "true",
 		type: "checkbox",
 		tabIndex: -1,

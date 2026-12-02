@@ -1,57 +1,57 @@
-import { cn as e } from "../lib/utils/cn.js";
-import { jsx as t } from "react/jsx-runtime";
-import { cva as n } from "class-variance-authority";
+import { cva as e } from "class-variance-authority";
+import { cn as t } from "../lib/utils/cn.js";
+import { jsx as n } from "react/jsx-runtime";
 // src/atoms/empty.tsx
-function r({ className: n, ...r }) {
-	return /* @__PURE__ */ t("div", {
+function r({ className: e, ...r }) {
+	return /* @__PURE__ */ n("div", {
 		"data-slot": "empty",
-		className: e("flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg border-dashed p-6 text-center text-balance md:p-12", n),
+		className: t("flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg border-dashed p-6 text-center text-balance md:p-12", e),
 		...r
 	});
 }
-function i({ className: n, ...r }) {
-	return /* @__PURE__ */ t("div", {
+function i({ className: e, ...r }) {
+	return /* @__PURE__ */ n("div", {
 		"data-slot": "empty-header",
-		className: e("flex max-w-sm flex-col items-center gap-2 text-center", n),
+		className: t("flex max-w-sm flex-col items-center gap-2 text-center", e),
 		...r
 	});
 }
-var a = n("flex shrink-0 items-center justify-center mb-2 [&_svg]:pointer-events-none [&_svg]:shrink-0", {
+var a = e("flex shrink-0 items-center justify-center mb-2 [&_svg]:pointer-events-none [&_svg]:shrink-0", {
 	variants: { variant: {
 		default: "bg-transparent",
 		icon: "bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-6"
 	} },
 	defaultVariants: { variant: "default" }
 });
-function o({ className: n, variant: r = "default", ...i }) {
-	return /* @__PURE__ */ t("div", {
+function o({ className: e, variant: r = "default", ...i }) {
+	return /* @__PURE__ */ n("div", {
 		"data-slot": "empty-icon",
 		"data-variant": r,
-		className: e(a({
+		className: t(a({
 			variant: r,
-			className: n
+			className: e
 		})),
 		...i
 	});
 }
-function s({ className: n, ...r }) {
-	return /* @__PURE__ */ t("div", {
+function s({ className: e, ...r }) {
+	return /* @__PURE__ */ n("div", {
 		"data-slot": "empty-title",
-		className: e("text-md font-medium tracking-tight", n),
+		className: t("text-md font-medium tracking-tight", e),
 		...r
 	});
 }
-function c({ className: n, ...r }) {
-	return /* @__PURE__ */ t("div", {
+function c({ className: e, ...r }) {
+	return /* @__PURE__ */ n("div", {
 		"data-slot": "empty-description",
-		className: e("text-muted-foreground [&>a:hover]:text-primary text-sm/relaxed [&>a]:underline [&>a]:underline-offset-4", n),
+		className: t("text-muted-foreground [&>a:hover]:text-primary text-sm/relaxed [&>a]:underline [&>a]:underline-offset-4", e),
 		...r
 	});
 }
-function l({ className: n, ...r }) {
-	return /* @__PURE__ */ t("div", {
+function l({ className: e, ...r }) {
+	return /* @__PURE__ */ n("div", {
 		"data-slot": "empty-content",
-		className: e("flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance", n),
+		className: t("flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance", e),
 		...r
 	});
 }

@@ -1,9 +1,9 @@
-import { cn as e } from "../lib/utils/cn.js";
-import * as t from "react";
-import { jsx as n } from "react/jsx-runtime";
-import { cva as r } from "class-variance-authority";
+import * as e from "react";
+import { cva as t } from "class-variance-authority";
+import { cn as n } from "../lib/utils/cn.js";
+import { jsx as r } from "react/jsx-runtime";
 // src/atoms/link.tsx
-var i = r("flex cursor-pointer items-center gap-1.5 leading-normal text-primary text-sm transition-colors", {
+var i = t("flex cursor-pointer items-center gap-1.5 leading-normal text-primary text-sm transition-colors", {
 	variants: {
 		hover: {
 			text: "hover:text-accent-foreground",
@@ -21,13 +21,13 @@ var i = r("flex cursor-pointer items-center gap-1.5 leading-normal text-primary 
 		color: "main",
 		hover: "text"
 	}
-}), a = t.forwardRef(({ className: t, hover: r, disabled: a, underline: o, color: s, ...c }, l) => /* @__PURE__ */ n("a", {
-	className: e(i({
-		hover: r,
+}), a = e.forwardRef(({ className: e, hover: t, disabled: a, underline: o, color: s, ...c }, l) => /* @__PURE__ */ r("a", {
+	className: n(i({
+		hover: t,
 		disabled: a,
 		underline: o,
 		color: s,
-		className: t
+		className: e
 	})),
 	ref: l,
 	...c

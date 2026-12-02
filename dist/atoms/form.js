@@ -1,11 +1,11 @@
-import { cn as e } from "../lib/utils/cn.js";
-import * as t from "react";
-import { jsx as n } from "react/jsx-runtime";
-import { Root as r } from "@radix-ui/react-form";
+import { Root as e } from "@radix-ui/react-form";
+import { cn as t } from "../lib/utils/cn.js";
+import * as n from "react";
+import { jsx as r } from "react/jsx-runtime";
 // src/atoms/form.tsx
-var i = t.forwardRef(({ className: t, ...i }, a) => /* @__PURE__ */ n(r, {
+var i = n.forwardRef(({ className: n, ...i }, a) => /* @__PURE__ */ r(e, {
 	ref: a,
-	className: e("flex flex-col", t),
+	className: t("flex flex-col", n),
 	...i
 }));
 i.displayName = "Form";

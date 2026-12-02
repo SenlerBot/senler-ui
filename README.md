@@ -22,7 +22,7 @@ temporary loopback ports and runs Chromium checks for live theme changes,
 notifications, translated labels, dialog/sheet focus restoration, and decorative
 image descriptions. Install Chromium once with `npx playwright install chromium`
 (CI also installs its OS dependencies). Failures keep screenshots and traces in
-`.cache/consumer-browser`. CI runs this on Node 24. Cabinet
+`.cache/consumer-browser`. CI builds the distribution on Node 24 and tests the packed library on Node 24 and 26. Cabinet
 keeps its local source connection; its `npm run ui:smoke` uses the same consumer
 check against the synchronized local package.
 
@@ -62,7 +62,7 @@ behavior local; move it into the library only when it is useful across consumers
 ## Install
 
 ```bash
-npm install https://github.com/SenlerBot/senler-ui/archive/refs/tags/v0.7.4.tar.gz
+npm install https://github.com/SenlerBot/senler-ui/archive/refs/tags/v0.7.5.tar.gz
 ```
 
 Requires React 19 and `lucide-react`:

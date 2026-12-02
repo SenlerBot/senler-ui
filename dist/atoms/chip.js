@@ -1,8 +1,8 @@
-import { cn as e } from "../lib/utils/cn.js";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
-import { cva as r } from "class-variance-authority";
+import { cva as e } from "class-variance-authority";
+import { cn as t } from "../lib/utils/cn.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
 // src/atoms/chip.tsx
-var i = r("inline-flex items-center rounded-full font-medium transition-colors", {
+var i = e("inline-flex items-center rounded-full font-medium transition-colors", {
 	variants: {
 		color: {
 			primary: "",
@@ -89,17 +89,17 @@ var i = r("inline-flex items-center rounded-full font-medium transition-colors",
 		variant: "filled"
 	}
 });
-function a({ label: r, color: a, size: o, variant: s, className: c, icon: l }) {
-	return /* @__PURE__ */ n("span", {
-		className: e(i({
+function a({ label: e, color: a, size: o, variant: s, className: c, icon: l }) {
+	return /* @__PURE__ */ r("span", {
+		className: t(i({
 			color: a,
 			size: o,
 			variant: s
 		}), c),
-		children: [l ? /* @__PURE__ */ t("span", {
+		children: [l ? /* @__PURE__ */ n("span", {
 			className: "mr-1 flex items-center",
 			children: l
-		}) : null, r]
+		}) : null, e]
 	});
 }
 export { a as Chip, i as chipVariants };

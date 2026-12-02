@@ -1,19 +1,19 @@
-import { cn as e } from "../lib/utils/cn.js";
-import { literalKeys as t } from "../lib/literal-keys.js";
-import { AI_KIND as n, getAiLabelFallback as r } from "../lib/ai-auto-attributes.js";
-import * as i from "react";
-import { jsx as a, jsxs as o } from "react/jsx-runtime";
-import { cva as s } from "class-variance-authority";
-import * as c from "@radix-ui/react-tabs";
+import * as e from "react";
+import * as t from "@radix-ui/react-tabs";
+import { cn as n } from "../lib/utils/cn.js";
+import { cva as r } from "class-variance-authority";
+import { literalKeys as i } from "../lib/literal-keys.js";
+import { AI_KIND as a, getAiLabelFallback as o } from "../lib/ai-auto-attributes.js";
+import { jsx as s, jsxs as c } from "react/jsx-runtime";
 // src/atoms/tabs.tsx
 var l = {
 	default: "gap-[2px] rounded-full bg-muted px-1 py-1",
 	underline: "gap-6 border-b border-border"
-}, u = t(l), d = {
+}, u = i(l), d = {
 	small: "h-7",
 	medium: "h-8",
 	large: "h-10"
-}, f = t(d), p = {
+}, f = i(d), p = {
 	variant: "default",
 	size: "medium"
 }, m = { variant: "default" }, h = {
@@ -23,7 +23,7 @@ var l = {
 	small: "text-xs",
 	medium: "text-[13px]",
 	large: "text-sm"
-}, _ = s("inline-flex items-center", {
+}, _ = r("inline-flex items-center", {
 	variants: {
 		variant: l,
 		size: d
@@ -32,7 +32,7 @@ var l = {
 		variant: p.variant,
 		size: p.size
 	}
-}), v = s("inline-flex items-center justify-center gap-1.5 whitespace-nowrap outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0", {
+}), v = r("inline-flex items-center justify-center gap-1.5 whitespace-nowrap outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0", {
 	variants: {
 		variant: h,
 		size: g
@@ -59,20 +59,20 @@ var l = {
 		size: p.size
 	}
 });
-function y({ className: t, ...n }) {
-	return /* @__PURE__ */ a(c.Root, {
+function y({ className: e, ...r }) {
+	return /* @__PURE__ */ s(t.Root, {
 		"data-slot": "tabs",
-		className: e("flex flex-col", t),
-		...n
+		className: n("flex flex-col", e),
+		...r
 	});
 }
-function b({ variant: t, count: s, className: l, children: u, "data-ai-kind": d, "data-ai-label": f, onPointerDown: h, onKeyDown: g, onBlur: _, ...y }) {
-	let [b, S] = i.useState(!1), C = i.useContext(x), w = t || C?.variant || m.variant, T = C?.size || p.size, E = r(f, void 0, void 0, void 0, void 0, u);
-	return /* @__PURE__ */ o(c.Trigger, {
+function b({ variant: r, count: i, className: l, children: u, "data-ai-kind": d, "data-ai-label": f, onPointerDown: h, onKeyDown: g, onBlur: _, ...y }) {
+	let [b, S] = e.useState(!1), C = e.useContext(x), w = r || C?.variant || m.variant, T = C?.size || p.size, E = o(f, void 0, void 0, void 0, void 0, u);
+	return /* @__PURE__ */ c(t.Trigger, {
 		"data-slot": "tabs-trigger",
-		"data-ai-kind": d ?? n.tab,
+		"data-ai-kind": d ?? a.tab,
 		"data-ai-label": E,
-		className: e(v({
+		className: n(v({
 			variant: w,
 			size: T
 		}), !b && "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", l),
@@ -86,35 +86,35 @@ function b({ variant: t, count: s, className: l, children: u, "data-ai-kind": d,
 		onBlur: (e) => {
 			S(!1), _?.(e);
 		},
-		children: [u, s !== void 0 && s > 0 && /* @__PURE__ */ a("span", {
+		children: [u, i !== void 0 && i > 0 && /* @__PURE__ */ s("span", {
 			className: "text-muted-foreground font-normal",
-			children: s
+			children: i
 		})]
 	});
 }
-var x = i.createContext(null), S = i.forwardRef(({ size: t = p.size, variant: n = p.variant, className: r, children: i, ...o }, s) => /* @__PURE__ */ a(x.Provider, {
+var x = e.createContext(null), S = e.forwardRef(({ size: e = p.size, variant: r = p.variant, className: i, children: a, ...o }, c) => /* @__PURE__ */ s(x.Provider, {
 	value: {
-		variant: n,
-		size: t
+		variant: r,
+		size: e
 	},
-	children: /* @__PURE__ */ a(c.List, {
-		ref: s,
+	children: /* @__PURE__ */ s(t.List, {
+		ref: c,
 		"data-slot": "tabs-list",
-		"data-variant": n,
-		className: e(_({
-			size: t,
-			variant: n
-		}), "w-fit max-w-full self-start", r),
+		"data-variant": r,
+		className: n(_({
+			size: e,
+			variant: r
+		}), "w-fit max-w-full self-start", i),
 		...o,
-		children: i
+		children: a
 	})
 }));
 S.displayName = "TabsList";
-function C({ className: t, ...n }) {
-	return /* @__PURE__ */ a(c.Content, {
+function C({ className: e, ...r }) {
+	return /* @__PURE__ */ s(t.Content, {
 		"data-slot": "tabs-content",
-		className: e("flex-1 outline-none w-full", t),
-		...n
+		className: n("flex-1 outline-none w-full", e),
+		...r
 	});
 }
 export { C as TabsContent, S as TabsList, y as TabsRoot, b as TabsTrigger, p as tabsListDefaults, d as tabsListSizeClasses, f as tabsListSizeOptions, l as tabsListVariantClasses, u as tabsListVariantOptions, m as tabsTriggerDefaults, g as tabsTriggerSizeClasses, h as tabsTriggerVariantClasses };
