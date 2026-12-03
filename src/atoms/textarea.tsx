@@ -12,7 +12,7 @@ type TextareaProps = React.ComponentProps<'textarea'> & AiDataAttributes;
 const Textarea = React.forwardRef<
   HTMLTextAreaElement,
   TextareaProps
->(({ className, placeholder, 'aria-label': ariaLabel, title, name, 'data-ai-kind': dataAiKind, 'data-ai-label': dataAiLabel, ...props }, ref) => {
+>(({ className, placeholder, readOnly, onKeyDown, 'aria-label': ariaLabel, title, name, 'data-ai-kind': dataAiKind, 'data-ai-label': dataAiLabel, ...props }, ref) => {
   const aiLabel = getAiLabelFallback(
     dataAiLabel,
     typeof ariaLabel === 'string' ? ariaLabel : undefined,
@@ -31,8 +31,20 @@ const Textarea = React.forwardRef<
       aria-label={ariaLabel}
       title={title}
       name={name}
+      readOnly={readOnly}
+      onKeyDown={readOnly ? (event) => {
+        onKeyDown?.(event);
+        const selectAll = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey
+          && (event.code === 'KeyA' || event.key.toLowerCase() === 'a');
+        if (selectAll && !event.defaultPrevented) {
+          // Some browsers select the whole page when a read-only textarea has focus.
+          event.preventDefault();
+          event.currentTarget.select();
+        }
+      } : onKeyDown}
       className={cn(
-        'border-input resize-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 text-sm',
+        'border-input-border placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex field-sizing-content min-h-16 w-full min-w-0 resize-none rounded-md border bg-transparent px-3 py-2 text-base outline-none disabled:cursor-not-allowed disabled:border-input disabled:opacity-50 md:text-sm',
+        'focus-visible:input-focus-ring aria-invalid:input-error-ring',
         className
       )}
       {...props}

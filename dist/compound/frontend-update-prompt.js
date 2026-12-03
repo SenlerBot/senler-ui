@@ -2,13 +2,13 @@ import { ArrowRight as e, RefreshCw as t, Sparkles as n } from "lucide-react";
 import { AlertDialog as r, AlertDialogAction as i, AlertDialogCancel as a, AlertDialogContent as o, AlertDialogDescription as s, AlertDialogFooter as c, AlertDialogHeader as l, AlertDialogTitle as u } from "../atoms/alert-dialog.js";
 import { jsx as d, jsxs as f } from "react/jsx-runtime";
 // src/compound/frontend-update-prompt.tsx
-function p({ open: p, currentVersion: m, latestVersion: h, labels: g, onRemindLater: _, onRefresh: v }) {
+function p({ open: p, contentComponent: m = o, currentVersion: h, latestVersion: g, labels: _, onRemindLater: v, onRefresh: y }) {
 	return /* @__PURE__ */ d(r, {
 		open: p,
 		onOpenChange: (e) => {
-			e || _();
+			e || v();
 		},
-		children: /* @__PURE__ */ f(o, {
+		children: /* @__PURE__ */ f(m, {
 			className: "overflow-hidden p-0 sm:max-w-md",
 			children: [/* @__PURE__ */ f("div", {
 				className: "bg-gradient-to-br from-primary/15 via-background to-background px-6 pt-6",
@@ -24,10 +24,10 @@ function p({ open: p, currentVersion: m, latestVersion: h, labels: g, onRemindLa
 						className: "text-left",
 						children: [/* @__PURE__ */ d(u, {
 							className: "text-xl",
-							children: g.title
+							children: _.title
 						}), /* @__PURE__ */ d(s, {
 							className: "text-sm leading-6",
-							children: g.description
+							children: _.description
 						})]
 					}),
 					/* @__PURE__ */ f("div", {
@@ -37,10 +37,10 @@ function p({ open: p, currentVersion: m, latestVersion: h, labels: g, onRemindLa
 								className: "min-w-0 flex-1",
 								children: [/* @__PURE__ */ d("div", {
 									className: "text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
-									children: g.currentVersion
+									children: _.currentVersion
 								}), /* @__PURE__ */ d("div", {
 									className: "truncate font-mono text-xs text-foreground",
-									children: m
+									children: h
 								})]
 							}),
 							/* @__PURE__ */ d(e, {
@@ -51,10 +51,10 @@ function p({ open: p, currentVersion: m, latestVersion: h, labels: g, onRemindLa
 								className: "min-w-0 flex-1 text-right",
 								children: [/* @__PURE__ */ d("div", {
 									className: "text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
-									children: g.latestVersion
+									children: _.latestVersion
 								}), /* @__PURE__ */ d("div", {
 									className: "truncate font-mono text-xs text-foreground",
-									children: h ?? "—"
+									children: g ?? "—"
 								})]
 							})
 						]
@@ -63,15 +63,15 @@ function p({ open: p, currentVersion: m, latestVersion: h, labels: g, onRemindLa
 			}), /* @__PURE__ */ f(c, {
 				className: "border-t border-border bg-muted/30 px-6 py-4 sm:justify-between",
 				children: [/* @__PURE__ */ d(a, {
-					onClick: _,
-					children: g.remindLater
-				}), /* @__PURE__ */ f(i, {
 					onClick: v,
+					children: _.remindLater
+				}), /* @__PURE__ */ f(i, {
+					onClick: y,
 					className: "gap-2",
 					children: [/* @__PURE__ */ d(t, {
 						className: "size-4",
 						"aria-hidden": "true"
-					}), g.refresh]
+					}), _.refresh]
 				})]
 			})]
 		})

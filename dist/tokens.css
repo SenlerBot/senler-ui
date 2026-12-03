@@ -23,11 +23,14 @@
   --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(210 40% 98%);
   --destructive-hover: var(--destructive);
-  --destructive-text: var(--destructive);
+  --destructive-text: hsl(0 73.709% 41.765%);
   --destructive-border: var(--destructive);
 
   --border: hsl(214.3 31.8% 91.4%);
   --input: hsl(214.3 31.8% 91.4%);
+  --input-border: #8491a3;
+  --input-focus: var(--primary);
+  --input-error: var(--destructive-border);
   --ring: hsl(222.2 84% 4.9%);
 
   --radius: 0.5rem;
@@ -65,11 +68,14 @@
   --destructive: hsl(0 62.8% 30.6%);
   --destructive-foreground: hsl(210 40% 98%);
   --destructive-hover: var(--destructive);
-  --destructive-text: var(--destructive);
+  --destructive-text: hsl(0 93.548% 81.765%);
   --destructive-border: var(--destructive);
 
   --border: hsl(217.2 32.6% 17.5%);
   --input: hsl(217.2 32.6% 17.5%);
+  --input-border: #748397;
+  --input-focus: hsl(198 93% 60%);
+  --input-error: hsl(0 65% 60%);
   --ring: hsl(212.7 26.8% 83.9%);
 
   --sidebar: hsl(222.2 84% 4.9%);
@@ -104,6 +110,9 @@
   --border-color-destructive: var(--destructive-border);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-input-border: var(--input-border);
+  --color-input-focus: var(--input-focus);
+  --color-input-error: var(--input-error);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -115,4 +124,43 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
+}
+
+@utility input-focus-ring {
+  @apply border-input-focus ring-[3px] ring-input-focus/20;
+
+  @media (forced-colors: active) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@utility input-error-ring {
+  @apply border-input-error ring-[3px] ring-input-error/20;
+
+  &:focus-within {
+    @apply ring-input-error/40;
+  }
+}
+
+@utility input-field-group {
+  @apply flex min-w-0 items-center rounded-md border border-input-border dark:bg-input/30;
+
+  &:has(> input:disabled) {
+    @apply border-input/50 dark:bg-input/15;
+  }
+  &:has(> input:focus-visible) {
+    @apply input-focus-ring;
+  }
+  &:has(> input[aria-invalid="true"]) {
+    @apply input-error-ring;
+  }
+
+  /* The group owns the frame. The native input still owns focus, editing and scrolling. */
+  & > input[data-slot] {
+    @apply -my-px flex-1 rounded-none border-0 bg-transparent;
+    min-inline-size: min(5ch, 50%);
+    box-shadow: none;
+    outline: none;
+  }
 }

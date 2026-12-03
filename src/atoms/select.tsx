@@ -31,6 +31,11 @@ const SelectGroup = SelectPrimitive.Group;
 
 const SelectValue = SelectPrimitive.Value;
 
+export const selectTriggerBaseClasses = cn(
+  'flex min-h-8 w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-lg border border-input-border bg-background px-2 py-1.5 text-start text-sm outline-none transition-[color,border-color,box-shadow]',
+  'focus-visible:input-focus-ring data-[state=open]:not-aria-invalid:input-focus-ring aria-invalid:input-error-ring disabled:cursor-not-allowed disabled:border-input disabled:opacity-50',
+);
+
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & AiDataAttributes
@@ -47,8 +52,10 @@ const SelectTrigger = React.forwardRef<
   return (
     <SelectPrimitive.Trigger
       ref={ref}
+      data-slot="select-trigger"
       className={cn(
-        'flex min-h-8 w-full cursor-pointer items-center justify-between gap-1 rounded-lg border border-input bg-background px-2 py-1.5 text-sm placeholder:text-muted-foreground outline-none transition-[color,border-color,box-shadow] focus:border-primary focus-visible:border-primary data-[state=open]:border-primary aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1',
+        selectTriggerBaseClasses,
+        '[&>span]:min-w-0 [&>span]:line-clamp-1',
         className
       )}
       data-ai-kind={dataAiKind ?? AI_KIND.field}
@@ -59,7 +66,7 @@ const SelectTrigger = React.forwardRef<
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDown className="h-4 w-4 opacity-50" />
+        <ChevronDown className="h-4 w-4 shrink-0 opacity-50" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -111,14 +118,14 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        'relative max-h-96 min-w-[8rem]',
+        'relative max-h-96 min-w-[8rem] max-w-[calc(100vw-1.25rem)]',
         overlaySolidSurfaceClassName,
         overlayLayerClassName,
         overlayStateAnimationClassName,
         overlaySideAnimationClassName,
         overlayMotionClassName,
         position === 'popper' &&
-          'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
+          'min-w-[min(max(8rem,var(--radix-select-trigger-width)),var(--radix-select-content-available-width))] max-w-[var(--radix-select-content-available-width)] max-h-[min(24rem,var(--radix-select-content-available-height))] data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
         className
       )}
       position={position}
@@ -127,9 +134,8 @@ const SelectContent = React.forwardRef<
       <SelectScrollUpButton />
       <SelectPrimitive.Viewport
         className={cn(
-          'p-1',
-          position === 'popper' &&
-            'h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]'
+          'min-w-0 p-1',
+          position === 'popper' && 'w-full'
         )}
       >
         {children}
@@ -169,7 +175,7 @@ const SelectItem = React.forwardRef<
     <SelectPrimitive.Item
       ref={ref}
       className={cn(
-        'relative flex min-h-8 w-full cursor-pointer select-none items-center rounded-md py-1.5 pr-2 pl-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        'relative flex min-h-8 w-full min-w-0 cursor-pointer select-none items-center rounded-md py-1.5 pr-2 pl-8 text-sm wrap-anywhere outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className
       )}
       data-ai-kind={dataAiKind ?? AI_KIND.listItem}

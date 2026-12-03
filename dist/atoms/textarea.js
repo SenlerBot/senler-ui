@@ -3,19 +3,23 @@ import { AI_KIND as t, getAiLabelFallback as n } from "../lib/ai-auto-attributes
 import { cn as r } from "../lib/utils/cn.js";
 import { jsx as i } from "react/jsx-runtime";
 // src/atoms/textarea.tsx
-var a = e.forwardRef(({ className: e, placeholder: a, "aria-label": o, title: s, name: c, "data-ai-kind": l, "data-ai-label": u, ...d }, f) => {
-	let p = n(u, typeof o == "string" ? o : void 0, typeof s == "string" ? s : void 0, a, c);
+var a = e.forwardRef(({ className: e, placeholder: a, readOnly: o, onKeyDown: s, "aria-label": c, title: l, name: u, "data-ai-kind": d, "data-ai-label": f, ...p }, m) => {
+	let h = n(f, typeof c == "string" ? c : void 0, typeof l == "string" ? l : void 0, a, u);
 	return /* @__PURE__ */ i("textarea", {
-		ref: f,
+		ref: m,
 		"data-slot": "textarea",
-		"data-ai-kind": l ?? t.field,
-		"data-ai-label": p,
+		"data-ai-kind": d ?? t.field,
+		"data-ai-label": h,
 		placeholder: a,
-		"aria-label": o,
-		title: s,
-		name: c,
-		className: r("border-input resize-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 text-sm", e),
-		...d
+		"aria-label": c,
+		title: l,
+		name: u,
+		readOnly: o,
+		onKeyDown: o ? (e) => {
+			s?.(e), !e.ctrlKey && !e.metaKey || e.altKey || e.shiftKey || e.code !== "KeyA" && e.key.toLowerCase() !== "a" || e.defaultPrevented || (e.preventDefault(), e.currentTarget.select());
+		} : s,
+		className: r("border-input-border placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex field-sizing-content min-h-16 w-full min-w-0 resize-none rounded-md border bg-transparent px-3 py-2 text-base outline-none disabled:cursor-not-allowed disabled:border-input disabled:opacity-50 md:text-sm", "focus-visible:input-focus-ring aria-invalid:input-error-ring", e),
+		...p
 	});
 });
 a.displayName = "Textarea";

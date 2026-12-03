@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compile } from '@tailwindcss/node'
+import { JSDOM } from 'jsdom'
 import postcss from 'postcss'
 import { createServer } from 'vite'
 
@@ -14,6 +15,33 @@ const vite = mode === 'source' ? await createServer({
   server: { middlewareMode: true },
 }) : null
 
+function relativeLuminance(color) {
+  const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color)
+  assert.ok(rgb, `Expected an opaque sRGB color, got ${color}`)
+  const [red, green, blue] = rgb.slice(1).map(channel => {
+    const value = Number(channel) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+}
+
+function assertThemeContrast(styles, palette) {
+  const { window } = new JSDOM('<style></style><p class="bg-background text-destructive border border-input-border">Error</p>')
+  const doc = window.document
+  doc.querySelector('style').textContent = styles
+  for (const dark of [false, true]) {
+    doc.documentElement.classList.toggle('dark', dark)
+    const { color, borderTopColor, backgroundColor } = window.getComputedStyle(doc.querySelector('p'))
+    const background = relativeLuminance(backgroundColor)
+    for (const [label, sample, minimum] of [['error text', color, 4.5], ['input border', borderTopColor, 3]]) {
+      const foreground = relativeLuminance(sample)
+      const ratio = (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)
+      assert.ok(ratio >= minimum, `${palette} ${dark ? 'dark' : 'light'} ${label} contrast ${ratio.toFixed(2)}:1 is below ${minimum}:1`)
+    }
+  }
+  window.close()
+}
+
 try {
   const { buttonVariantClasses } = vite
     ? await vite.ssrLoadModule('/src/atoms/button.tsx')
@@ -24,8 +52,8 @@ try {
   const classes = [
     ...buttonVariantClasses.destructive.split(' '),
     ...badgeVariantClasses.destructive.split(' '),
-    'bg-destructive/10', 'text-destructive/90', 'border-destructive/30',
-    'aria-invalid:border-destructive',
+    'bg-background', 'text-destructive', 'bg-destructive/10', 'text-destructive/90', 'border-destructive/30',
+    'aria-invalid:border-destructive', 'border', 'border-input-border',
   ]
 
   for (const themed of [false, true]) {
@@ -34,7 +62,9 @@ try {
       `@import "./${directory}/tailwind.css";`,
       ...(themed ? [`@import "./${directory}/themes/senler.css";`] : []),
     ].join('\n'), { base: root, onDependency() {} })
-    const css = postcss.parse(compiler.build(classes))
+    const styles = compiler.build(classes)
+    assertThemeContrast(styles, themed ? 'Senler' : 'base')
+    const css = postcss.parse(styles)
     const rules = []
     css.walkRules(rule => rules.push(rule))
     const backgrounds = rules.filter(rule => rule.selector === '.dark')

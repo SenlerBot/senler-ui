@@ -21,6 +21,7 @@ export interface FrontendUpdatePromptLabels {
 
 interface FrontendUpdatePromptProps {
   open: boolean;
+  contentComponent?: typeof AlertDialogContent;
   currentVersion: string;
   latestVersion: string | null;
   labels: FrontendUpdatePromptLabels;
@@ -30,6 +31,7 @@ interface FrontendUpdatePromptProps {
 
 export function FrontendUpdatePrompt({
   open,
+  contentComponent: Content = AlertDialogContent,
   currentVersion,
   latestVersion,
   labels,
@@ -45,7 +47,7 @@ export function FrontendUpdatePrompt({
         }
       }}
     >
-      <AlertDialogContent className='overflow-hidden p-0 sm:max-w-md'>
+      <Content className='overflow-hidden p-0 sm:max-w-md'>
         <div className='bg-gradient-to-br from-primary/15 via-background to-background px-6 pt-6'>
           <div className='mb-5 flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20'>
             <Sparkles className='size-6' aria-hidden='true' />
@@ -83,7 +85,7 @@ export function FrontendUpdatePrompt({
             {labels.refresh}
           </AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </Content>
     </AlertDialog>
   );
 }

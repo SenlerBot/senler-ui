@@ -16,46 +16,56 @@ interface Props extends ComponentProps<typeof Input> {
   endAdornment?: ReactNode;
 }
 
+function hasAdornment(node: ReactNode) {
+  return node != null && typeof node !== 'boolean' && node !== '';
+}
+
 export const InputField = forwardRef<HTMLInputElement, Props>(
   (
-    { label, startAdornment, endAdornment, error, helperText, ...props },
+    { id, label, startAdornment, endAdornment, error, helperText, className, ...props },
     ref
   ) => {
-    const id = useId();
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const helperId = helperText ? `${generatedId}-helper` : undefined;
+    const describedBy = [props['aria-describedby'], helperId].filter(Boolean).join(' ');
+    const hasStart = hasAdornment(startAdornment);
+    const hasEnd = hasAdornment(endAdornment);
 
     return (
       <Field className='gap-1'>
-        {label && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
-        <div className='relative'>
-          <Input
-            id={id}
-            ref={ref}
-            {...props}
-            className={cn(
-              {
-                'ps-9': startAdornment,
-                'pe-9': endAdornment,
-              },
-              props.className
-            )}
-          />
-
-          {startAdornment && (
-            <span className='pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 text-sm text-muted-foreground peer-disabled:opacity-50'>
+        {label && <FieldLabel htmlFor={inputId}>{label}</FieldLabel>}
+        <div
+          className={hasStart || hasEnd ? 'input-field-group' : undefined}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              event.currentTarget.querySelector('input')?.focus();
+            }
+          }}
+        >
+          {hasStart && (
+            <span className='pointer-events-none flex min-w-0 items-center ps-3 text-sm text-muted-foreground [overflow-wrap:anywhere]'>
               {startAdornment}
             </span>
           )}
-
-          {endAdornment && (
-            <span className='pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-3 text-sm text-muted-foreground peer-disabled:opacity-50'>
+          <Input
+            {...props}
+            id={inputId}
+            ref={ref}
+            aria-invalid={error || props['aria-invalid']}
+            aria-describedby={describedBy || undefined}
+            className={cn(hasStart && 'ps-2', hasEnd && 'pe-2', className)}
+          />
+          {hasEnd && (
+            <span className='pointer-events-none flex min-w-0 items-center pe-3 text-sm text-muted-foreground [overflow-wrap:anywhere]'>
               {endAdornment}
             </span>
           )}
         </div>
 
-        {error && helperText && <FieldError>{helperText}</FieldError>}
+        {error && helperText && <FieldError id={helperId}>{helperText}</FieldError>}
         {!error && helperText && (
-          <FieldDescription>{helperText}</FieldDescription>
+          <FieldDescription id={helperId}>{helperText}</FieldDescription>
         )}
       </Field>
     );
