@@ -160,7 +160,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           className={cn(
             switchRootVariants({ size, className }),
             'bg-input',
-            'focus-visible:border-ring focus-visible:ring-ring/50',
+            'aria-invalid:border-input-error not-aria-invalid:focus-visible:border-input-focus focus-visible:ring-input-focus/30 forced-colors:focus-visible:outline-auto',
             'hover:bg-muted',
             'focus:bg-muted',
             'data-[state=checked]:bg-primary',

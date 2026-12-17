@@ -9,7 +9,12 @@ const RadioGroup = React.forwardRef<
 >(({ className, ...props }, ref) => {
   return (
     <RadioGroupPrimitive.Root
-      className={cn('grid gap-2', className)}
+      className={cn(
+        'relative grid gap-2',
+        'aria-invalid:after:pointer-events-none aria-invalid:after:absolute aria-invalid:after:-inset-[3px]',
+        'aria-invalid:after:rounded-md aria-invalid:after:border aria-invalid:after:border-input-error',
+        className,
+      )}
       {...props}
       ref={ref}
     />
@@ -27,7 +32,7 @@ const RadioGroupItem = React.forwardRef<
       className={cn(
         'aspect-square h-4 w-4 rounded-full border border-border text-primary ring-offset-background',
         'cursor-pointer',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-input-focus/50 focus-visible:ring-offset-2 forced-colors:focus-visible:outline-auto',
         'disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}

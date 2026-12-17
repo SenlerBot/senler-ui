@@ -2,27 +2,25 @@ import * as React from 'react';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { cn } from '../lib/utils';
 
+const HasTooltipProvider = React.createContext(false);
+
 function TooltipProvider({
   delayDuration = 350,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return (
-    <TooltipPrimitive.Provider
-      data-slot='tooltip-provider'
-      delayDuration={delayDuration}
-      {...props}
-    />
+    <HasTooltipProvider.Provider value={true}>
+      <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />
+    </HasTooltipProvider.Provider>
   );
 }
 
 function Tooltip({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
-  return (
-    <TooltipProvider>
-      <TooltipPrimitive.Root data-slot='tooltip' {...props} />
-    </TooltipProvider>
-  );
+  const hasProvider = React.useContext(HasTooltipProvider);
+  const root = <TooltipPrimitive.Root data-slot='tooltip' {...props} />;
+  return hasProvider ? root : <TooltipProvider>{root}</TooltipProvider>;
 }
 
 function TooltipTrigger({

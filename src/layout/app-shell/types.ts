@@ -83,6 +83,7 @@ export type AppShellRenderLink = (
 ) => React.ReactNode;
 
 export interface AppShellLabels {
+  breadcrumbs?: string;
   navigation?: string;
   navigationDescription?: string;
   openSidebar?: string;

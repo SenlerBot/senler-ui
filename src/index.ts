@@ -26,7 +26,7 @@ export * from './atoms/link';
 export * from './atoms/menubar';
 export * from './atoms/page-loader';
 export * from './atoms/popover';
-export * from './atoms/progress';
+export { Progress, type ProgressProps } from './atoms/progress';
 export * from './atoms/radio-group';
 export * from './atoms/scroll-area';
 export * from './atoms/select';

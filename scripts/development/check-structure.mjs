@@ -177,7 +177,6 @@ export function checkStructure(root, parser, profile, options = {}) {
     const source = parser.parse(readFileSync(file, "utf8"), {
       sourceType: "module",
       plugins: ["typescript", ...(/\.[jt]sx$/.test(file) ? ["jsx"] : [])],
-      createImportExpressions: true,
     });
     const fileImports = [];
     function inspect(node) {
@@ -203,17 +202,12 @@ export function checkStructure(root, parser, profile, options = {}) {
                 entry.importKind === "type" || entry.exportKind === "type",
             ));
       } else if (
-        node.type === "ImportExpression" &&
+        (node.type === "ImportExpression" || node.type === "TSImportType") &&
         node.source.type === "StringLiteral"
       ) {
         specifier = node.source.value;
-        dynamic = true;
-      } else if (
-        node.type === "TSImportType" &&
-        node.argument.type === "StringLiteral"
-      ) {
-        specifier = node.argument.value;
-        typeOnly = true;
+        dynamic = node.type === "ImportExpression";
+        typeOnly = node.type === "TSImportType";
       }
       if (specifier) {
         fileImports.push({

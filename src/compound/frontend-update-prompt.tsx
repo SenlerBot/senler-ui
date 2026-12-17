@@ -1,7 +1,6 @@
 import { ArrowRight, RefreshCw, Sparkles } from 'lucide-react';
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -9,6 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '../atoms/alert-dialog';
+import { Button } from '../atoms/button';
 
 export interface FrontendUpdatePromptLabels {
   title: string;
@@ -79,11 +79,11 @@ export function FrontendUpdatePrompt({
         </div>
 
         <AlertDialogFooter className='border-t border-border bg-muted/30 px-6 py-4 sm:justify-between'>
-          <AlertDialogCancel onClick={onRemindLater}>{labels.remindLater}</AlertDialogCancel>
-          <AlertDialogAction onClick={onRefresh} className='gap-2'>
+          <AlertDialogCancel>{labels.remindLater}</AlertDialogCancel>
+          <Button type='button' onClick={onRefresh} className='gap-2'>
             <RefreshCw className='size-4' aria-hidden='true' />
             {labels.refresh}
-          </AlertDialogAction>
+          </Button>
         </AlertDialogFooter>
       </Content>
     </AlertDialog>

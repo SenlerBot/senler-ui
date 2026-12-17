@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react';
+import { CheckIcon, ChevronRightIcon, CircleIcon, MinusIcon } from 'lucide-react';
 import {
   overlayLayerClassName,
   overlayMotionClassName,
@@ -113,9 +113,17 @@ function DropdownMenuGroup({
     <DropdownMenuPrimitive.Group data-slot='dropdown-menu-group' {...props} />
   );
 }
+function preventDisabledActivation(event: React.SyntheticEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 function DropdownMenuItem({
   className,
   children,
+  disabled,
+  onClickCapture,
+  onAuxClickCapture,
   'data-ai-kind': dataAiKind,
   'data-ai-label': dataAiLabel,
   ...props
@@ -134,9 +142,13 @@ function DropdownMenuItem({
       data-slot='dropdown-menu-item'
       data-ai-kind={dataAiKind ?? AI_KIND.button}
       data-ai-label={aiLabel}
+      disabled={disabled}
+      onClickCapture={disabled ? preventDisabledActivation : onClickCapture}
+      onAuxClickCapture={disabled ? preventDisabledActivation : onAuxClickCapture}
       className={cn(
         'relative flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5',
         'text-popover-foreground',
+        'data-[disabled]:cursor-default data-[disabled]:text-muted-foreground data-[disabled]:[&_svg]:text-current',
         'data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground focus-visible:outline-none',
         '[&_svg]:shrink-0 [&_svg]:text-muted-foreground',
         className
@@ -178,7 +190,11 @@ function DropdownMenuCheckboxItem({
     >
       <span className='pointer-events-none absolute left-2 flex size-3.5 items-center justify-center'>
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon className='size-4' />
+          {checked === 'indeterminate' ? (
+            <MinusIcon className='size-4' />
+          ) : (
+            <CheckIcon className='size-4' />
+          )}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}

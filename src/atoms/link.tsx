@@ -11,15 +11,15 @@ const linkVariants = cva(
         block: 'hover:bg-accent hover:text-accent-foreground rounded-md',
         none: '',
       },
-      disabled: {
-        true: 'text-muted-foreground pointer-events-none opacity-70 [&_svg]:text-muted-foreground',
-      },
       underline: {
         true: 'underline',
       },
       color: {
         main: 'text-primary [&_svg]:text-primary',
         none: 'text-inherit',
+      },
+      disabled: {
+        true: 'cursor-default text-muted-foreground opacity-70 [&_svg]:text-muted-foreground',
       },
     },
     defaultVariants: {
@@ -34,20 +34,29 @@ export interface LinkProps
     VariantProps<typeof linkVariants> {}
 
 const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
-  ({ className, hover, disabled, underline, color, ...props }, ref) => {
+  ({ className, hover, disabled, underline, color, href, role, tabIndex, ...props }, ref) => {
     return (
       <a
-        className={cn(
-          linkVariants({ hover, disabled, underline, color, className })
-        )}
-        ref={ref}
         {...props}
+        ref={ref}
+        href={disabled ? undefined : href}
+        role={disabled ? 'link' : role}
+        aria-disabled={disabled || props['aria-disabled']}
+        tabIndex={disabled ? -1 : tabIndex}
+        onClickCapture={disabled ? blockActivation : props.onClickCapture}
+        onAuxClickCapture={disabled ? blockActivation : props.onAuxClickCapture}
+        className={cn(linkVariants({ hover: disabled ? 'none' : hover, disabled, underline, color }), className)}
       />
     );
   }
 );
 
 Link.displayName = 'Link';
+
+function blockActivation(event: React.MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 export {
   Link,

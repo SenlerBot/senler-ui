@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
-import { Check } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
 import {
   AI_KIND,
   type AiDataAttributes,
@@ -40,10 +40,11 @@ function CheckBox({ className, label, tooltip, id, 'aria-label': ariaLabel, titl
           name={name}
           className={cn(
             'peer size-4 shrink-0 rounded border shadow-xs transition-all outline-none cursor-pointer',
-            'data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary',
-            'data-[state=unchecked]:bg-muted data-[state=unchecked]:border-border',
-            'hover:border-primary',
-            'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
+            'data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:not-aria-invalid:border-primary',
+            'data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:not-aria-invalid:border-primary',
+            'data-[state=unchecked]:bg-muted data-[state=unchecked]:not-aria-invalid:border-border',
+            'not-aria-invalid:hover:border-primary aria-invalid:border-input-error',
+            'focus-visible:ring-input-focus/30 focus-visible:ring-[3px] forced-colors:focus-visible:outline-auto',
             'disabled:cursor-not-allowed disabled:opacity-50',
             className
           )}
@@ -51,9 +52,10 @@ function CheckBox({ className, label, tooltip, id, 'aria-label': ariaLabel, titl
         >
           <CheckboxPrimitive.Indicator
             data-slot='checkbox-indicator'
-            className='flex items-center justify-center text-current'
+            className='group/indicator flex items-center justify-center text-current'
           >
-            <Check className='size-3.5 stroke-[3]' />
+            <Check aria-hidden="true" className='size-3.5 stroke-[3] group-data-[state=indeterminate]/indicator:hidden' />
+            <Minus aria-hidden="true" className='hidden size-3.5 stroke-[3] group-data-[state=indeterminate]/indicator:block' />
           </CheckboxPrimitive.Indicator>
         </CheckboxPrimitive.Root>
 

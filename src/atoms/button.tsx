@@ -1,4 +1,4 @@
-import { type ComponentProps } from 'react';
+import { cloneElement, isValidElement, type ComponentProps, type SyntheticEvent } from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Loader2Icon } from 'lucide-react';
@@ -85,6 +85,11 @@ export interface ButtonProps
   loading?: boolean;
 }
 
+function preventActivation(event: SyntheticEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 function Button({
   className,
   variant,
@@ -104,6 +109,28 @@ function Button({
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot : 'button';
+  const unavailable = disabled || loading;
+  const showSpinner = loading && !asChild;
+  const disabledChild = asChild && unavailable &&
+    isValidElement<ComponentProps<'a'> & { disabled?: boolean }>(children);
+  const content = disabledChild
+    ? cloneElement(children, {
+        'aria-disabled': true,
+        tabIndex: -1,
+        onClickCapture: preventActivation,
+        onAuxClickCapture: preventActivation,
+        onKeyDownCapture: (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            preventActivation(event);
+          } else {
+            children.props.onKeyDownCapture?.(event);
+          }
+        },
+        ...(children.type === 'a'
+          ? { href: undefined, role: children.props.role ?? 'link' }
+          : { disabled: true }),
+      })
+    : children;
   const aiLabel = getAiLabelFallback(
     dataAiLabel,
     typeof ariaLabel === 'string' ? ariaLabel : undefined,
@@ -124,11 +151,29 @@ function Button({
       aria-label={ariaLabel}
       title={title}
       name={name}
-      disabled={disabled || loading}
-      className={cn(buttonVariants({ variant, size, className }))}
       {...props}
+      onClickCapture={disabledChild ? undefined : props.onClickCapture}
+      onAuxClickCapture={disabledChild ? undefined : props.onAuxClickCapture}
+      onKeyDownCapture={disabledChild ? undefined : props.onKeyDownCapture}
+      disabled={asChild ? undefined : unavailable}
+      aria-busy={loading || props['aria-busy']}
+      className={cn(
+        buttonVariants({ variant, size }),
+        showSpinner && 'relative [-webkit-text-fill-color:transparent] [&>:not([data-slot=button-spinner])]:opacity-0',
+        asChild && unavailable && 'cursor-not-allowed opacity-50',
+        className,
+      )}
     >
-      {loading && !asChild ? <Loader2Icon className="size-4 animate-spin" /> : children}
+      {asChild ? content : (
+        <>
+          {children}
+          {showSpinner && (
+            <span data-slot="button-spinner" aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <Loader2Icon className="size-4 animate-spin" />
+            </span>
+          )}
+        </>
+      )}
     </Comp>
   );
 }

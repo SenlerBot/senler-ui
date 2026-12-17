@@ -171,4 +171,4 @@ export { type AppShellHeaderRenderState } from "./app-shell/types";
 export { type AppHeaderProps } from "./app-shell/types";
 export { type AppShellProps } from "./app-shell/types";
 export { AppSidebar } from "./app-shell/AppSidebar";
-export { AppHeader } from "./app-shell/AppHeader";
+export { AppHeader, AppHeaderBreadcrumbs } from "./app-shell/AppHeader";

@@ -53,8 +53,10 @@ function installDom() {
     document: dom.window.document,
     navigator: dom.window.navigator,
     Node: dom.window.Node,
+    NodeFilter: dom.window.NodeFilter,
     Element: dom.window.Element,
     HTMLElement: dom.window.HTMLElement,
+    HTMLInputElement: dom.window.HTMLInputElement,
     Event: dom.window.Event,
     KeyboardEvent: dom.window.KeyboardEvent,
     MouseEvent: dom.window.MouseEvent,
@@ -292,7 +294,7 @@ try {
         { collapsible: 'icon' },
         React.createElement(loaded.ui.SidebarTrigger, null),
         React.createElement(loaded.ui.SidebarGroupAction, null, 'Group action'),
-        React.createElement(loaded.ui.SidebarMenuButton, null, 'Menu button'),
+        React.createElement(loaded.ui.SidebarMenuButton, { tooltip: 'Menu hint' }, 'Menu button'),
         React.createElement(loaded.ui.SidebarMenuAction, null, 'Menu action'),
         React.createElement(
           loaded.ui.SidebarMenuButton,
@@ -327,6 +329,8 @@ try {
     }))
   })
   assert.equal(container.querySelector('[data-slot="sidebar"]').getAttribute('data-state'), 'collapsed', 'The shortcut must not hijack text input')
+  const menuButton = container.querySelector('button[data-slot="sidebar-menu-button"]')
+  await act(async () => menuButton.focus())
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent('keydown', {
       cancelable: true,
@@ -335,6 +339,32 @@ try {
     }))
   })
   assert.equal(container.querySelector('[data-slot="sidebar"]').getAttribute('data-state'), 'expanded')
+  assert.equal(document.activeElement, menuButton, 'The same menu button must retain focus when its tooltip is hidden')
+
+  const mobileMenu = (width) => React.createElement(
+    loaded.ui.SidebarProvider,
+    { isMobile: true, mobileWidth: width, labels: { title: 'Navigation' } },
+    React.createElement(loaded.ui.SidebarTrigger),
+    React.createElement(loaded.ui.Sidebar, null,
+      React.createElement(loaded.ui.SidebarMenuButton, { tooltip: 'Reports' }, 'Reports'),
+    ),
+  )
+  await act(async () => root.render(mobileMenu('19rem')))
+  const opener = container.querySelector('[data-slot="sidebar-trigger"]')
+  opener.focus()
+  await act(async () => click(opener))
+  const mobilePanel = document.querySelector('[role="dialog"][data-mobile="true"]')
+  assert.ok(mobilePanel && !container.contains(mobilePanel), 'The mobile panel must open in its portal')
+  assert.equal(mobilePanel.style.getPropertyValue('--sidebar-width-mobile'), '19rem')
+  await act(async () => root.render(mobileMenu('21rem')))
+  assert.equal(mobilePanel.style.getPropertyValue('--sidebar-width-mobile'), '21rem')
+  const reports = mobilePanel.querySelector('[data-slot="sidebar-menu-button"]')
+  await act(async () => reports.focus())
+  assert.equal(document.querySelector('[data-slot="tooltip-content"]'), null, 'Mobile items must not mount a hidden tooltip layer')
+  await act(async () => reports.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' })))
+  assert.equal(document.querySelector('[data-mobile="true"]'), null, 'One Escape must close the mobile panel')
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 0)))
+  assert.equal(document.activeElement, opener, 'Dismissing the mobile panel must return focus to its opener')
 
   const renderClosedSheet = () => React.createElement(
     loaded.ui.Sheet,

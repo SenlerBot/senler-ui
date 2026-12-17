@@ -2,6 +2,7 @@
 
 import { type AppShellNavigationItem, type AppShellLabels } from "./types";
 const defaultLabels = {
+  breadcrumbs: "Breadcrumbs",
   navigation: "Navigation",
   navigationDescription: "Displays the application navigation.",
   openSidebar: "Open navigation",

@@ -59,6 +59,7 @@ export interface DataTableProps<TItem> {
   getItemId: (item: TItem) => string;
   selection?: DataTableSelection<TItem>;
   onRowClick?: (item: TItem) => void;
+  rowActionColumnId?: string;
   isRowInteractive?: (item: TItem) => boolean;
   getRowDataAttributes?: (item: TItem) => DataTableDataAttributes;
   containerClassName?: string;
@@ -83,12 +84,18 @@ function resolveDataTableClassName<TItem>(
   return className;
 }
 
+const interactiveTarget = [
+  'a', 'button', 'input', 'select', 'textarea', 'label', 'summary',
+  '[contenteditable="true"]', '[role="button"]', '[role="checkbox"]', '[role="switch"]', '[role="link"]',
+].join(',');
+
 function DataTable<TItem>({
   items,
   columns,
   getItemId,
   selection,
   onRowClick,
+  rowActionColumnId,
   isRowInteractive,
   getRowDataAttributes,
   containerClassName,
@@ -100,6 +107,10 @@ function DataTable<TItem>({
   selectionHeadCellClassName,
   selectionCellClassName,
 }: DataTableProps<TItem>) {
+  const tableId = React.useId();
+  const actionColumn = columns.find((column) => column.id === rowActionColumnId)
+    ?? columns.find((column) => !column.preventRowClick)
+    ?? columns[0];
   const hasTruncatedColumns = columns.some((column) => column.truncate === true);
   const isSelectionEnabled = selection !== undefined;
   const isSelectionMode =
@@ -238,7 +249,7 @@ function DataTable<TItem>({
           </TableRow>
         </TableHead>
         <TableBody className={bodyClassName}>
-          {items.map((item) => {
+          {items.map((item, rowIndex) => {
             const itemId = getItemId(item);
             const isSelectable =
               selection !== undefined &&
@@ -253,50 +264,33 @@ function DataTable<TItem>({
             };
             const isInteractive =
               onRowClick !== undefined && (isRowInteractive?.(item) ?? true);
-            const canActivateRow =
-              isInteractive || (isSelectable && isSelectionMode);
+            const selectsRow = isSelectable && isSelectionMode;
+            const showOpenAction = isInteractive && !selectsRow;
+            const labelId = `${tableId}-label-${rowIndex}`;
 
             return (
               <TableRow
                 key={itemId}
                 className={cn(
                   'group transition-colors',
+                  (isInteractive || selectsRow) && 'cursor-pointer',
                   resolveDataTableClassName(rowClassName, item, rowContext),
                   isSelected && selectedRowClassName,
                 )}
-                tabIndex={canActivateRow ? 0 : undefined}
-                role={canActivateRow ? 'button' : undefined}
-                onClick={() =>
-                  handleRowActivation(
-                    item,
-                    rowContext,
-                    isSelectable,
-                    isInteractive,
-                  )
-                }
-                onKeyDown={(event) => {
-                  if (event.target !== event.currentTarget) {
-                    return;
-                  }
-
-                  if (event.key !== 'Enter' && event.key !== ' ') {
-                    return;
-                  }
-
-                  event.preventDefault();
-                  handleRowActivation(
-                    item,
-                    rowContext,
-                    isSelectable,
-                    isInteractive,
-                  );
+                onClick={(event) => {
+                  const target = event.target;
+                  if (
+                    event.defaultPrevented || !(target instanceof Element) ||
+                    !event.currentTarget.contains(target) || target.closest(interactiveTarget)
+                  ) return;
+                  handleRowActivation(item, rowContext, isSelectable, isInteractive);
                 }}
                 {...getRowDataAttributes?.(item)}
               >
                 {isSelectionEnabled ? (
                   <TableCell
                     className={cn(
-                      'w-10 rounded-l-xl border-0 bg-card px-2 py-2 group-hover:bg-muted/50 sm:px-3 sm:py-3',
+                      'w-10 cursor-auto rounded-l-xl border-0 bg-card px-2 py-2 group-hover:bg-muted/50 sm:px-3 sm:py-3',
                       resolveDataTableClassName(
                         selectionCellClassName,
                         item,
@@ -316,31 +310,53 @@ function DataTable<TItem>({
                     />
                   </TableCell>
                 ) : null}
-                {columns.map((column, columnIndex) => (
-                  <TableCell
-                    key={column.id}
-                    className={cn(
-                      'border-0 bg-card px-2 py-2 group-hover:bg-muted/50 sm:px-3 sm:py-3',
-                      column.truncate && 'min-w-0 max-w-0 overflow-hidden',
-                      !isSelectionEnabled &&
-                        columnIndex === 0 &&
-                        'rounded-l-xl',
-                      columnIndex === columns.length - 1 && 'rounded-r-xl',
-                      resolveDataTableClassName(
-                        column.cellClassName,
-                        item,
-                        rowContext,
-                      ),
-                    )}
-                    onClick={
-                      column.preventRowClick
-                        ? (event) => event.stopPropagation()
-                        : undefined
-                    }
-                  >
-                    {column.cell(item, rowContext)}
-                  </TableCell>
-                ))}
+                {columns.map((column, columnIndex) => {
+                  const hasOpenAction = showOpenAction && column === actionColumn;
+                  const content = column.cell(item, rowContext);
+                  return (
+                    <TableCell
+                      key={column.id}
+                      className={cn(
+                        'border-0 bg-card px-2 py-2 group-hover:bg-muted/50 sm:px-3 sm:py-3',
+                        hasOpenAction && 'relative',
+                        column.preventRowClick && 'cursor-auto',
+                        column.truncate && 'min-w-0 max-w-0 overflow-hidden',
+                        !isSelectionEnabled &&
+                          columnIndex === 0 &&
+                          'rounded-l-xl',
+                        columnIndex === columns.length - 1 && 'rounded-r-xl',
+                        resolveDataTableClassName(
+                          column.cellClassName,
+                          item,
+                          rowContext,
+                        ),
+                      )}
+                      onClick={
+                        column.preventRowClick
+                          ? (event) => event.stopPropagation()
+                          : undefined
+                      }
+                    >
+                      {hasOpenAction ? (
+                        <>
+                          <button
+                            type="button"
+                            data-slot="row-action"
+                            aria-labelledby={labelId}
+                            className="absolute inset-0 w-full cursor-pointer rounded-[inherit] outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-input-focus"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onRowClick?.(item);
+                            }}
+                          />
+                          <div id={labelId} className={cn('relative', (typeof content === 'string' || typeof content === 'number') && 'pointer-events-none')}>
+                            {content}
+                          </div>
+                        </>
+                      ) : content}
+                    </TableCell>
+                  );
+                })}
               </TableRow>
             );
           })}

@@ -24,10 +24,49 @@ interface ImagePreviewProps
     VariantProps<typeof imagePreviewVariants> {
   src?: string;
   alt?: string;
+  errorLabel?: string;
+}
+
+function PreviewImage({
+  src,
+  alt,
+  errorLabel,
+  variant,
+}: {
+  src: string;
+  alt: string;
+  errorLabel: string;
+  variant: ImagePreviewProps['variant'];
+}) {
+  const [failed, setFailed] = React.useState(false);
+
+  if (!failed) {
+    return (
+      <Img
+        src={src}
+        alt={alt}
+        className='h-full w-full object-cover'
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  if (alt && variant !== 'icon') {
+    return <span className='px-2 text-center text-sm text-muted-foreground'>{errorLabel}</span>;
+  }
+
+  return (
+    <ImageIcon
+      className='h-6 w-6 text-muted-foreground'
+      role={alt ? 'img' : undefined}
+      aria-label={alt ? errorLabel : undefined}
+      aria-hidden={alt ? undefined : true}
+    />
+  );
 }
 
 const ImagePreview = React.forwardRef<HTMLDivElement, ImagePreviewProps>(
-  ({ className, variant, src, alt = 'Preview', ...props }, ref) => {
+  ({ className, variant, src, alt = 'Preview', errorLabel = 'Unable to load image', ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -35,9 +74,9 @@ const ImagePreview = React.forwardRef<HTMLDivElement, ImagePreviewProps>(
         {...props}
       >
         {src ? (
-          <Img src={src} className='h-full w-full object-cover' alt={alt} />
+          <PreviewImage key={src} src={src} alt={alt} errorLabel={errorLabel} variant={variant} />
         ) : (
-          <ImageIcon className='h-6 w-6 text-muted-foreground' />
+          <ImageIcon aria-hidden='true' className='h-6 w-6 text-muted-foreground' />
         )}
       </div>
     );

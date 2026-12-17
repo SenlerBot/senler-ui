@@ -25,10 +25,11 @@ function relativeLuminance(color) {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
-function assertThemeContrast(styles, palette) {
+function assertThemeContrast(styles, palette, badgeVariants) {
   const { window } = new JSDOM('<style></style><p class="bg-background text-destructive border border-input-border">Error</p>')
   const doc = window.document
   doc.querySelector('style').textContent = styles
+  const badge = doc.body.appendChild(doc.createElement('span'))
   for (const dark of [false, true]) {
     doc.documentElement.classList.toggle('dark', dark)
     const { color, borderTopColor, backgroundColor } = window.getComputedStyle(doc.querySelector('p'))
@@ -37,6 +38,13 @@ function assertThemeContrast(styles, palette) {
       const foreground = relativeLuminance(sample)
       const ratio = (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)
       assert.ok(ratio >= minimum, `${palette} ${dark ? 'dark' : 'light'} ${label} contrast ${ratio.toFixed(2)}:1 is below ${minimum}:1`)
+    }
+    for (const variant of ['default', 'destructive']) {
+      badge.className = badgeVariants[variant]
+      const sample = window.getComputedStyle(badge)
+      const [low, high] = [sample.color, sample.backgroundColor].map(relativeLuminance).sort((a, b) => a - b)
+      const ratio = (high + 0.05) / (low + 0.05)
+      assert.ok(ratio >= 4.5, `${palette} ${dark ? 'dark' : 'light'} ${variant} badge contrast ${ratio.toFixed(2)}:1 is below 4.5:1`)
     }
   }
   window.close()
@@ -51,6 +59,7 @@ try {
     : await import('../dist/atoms/badge.js')
   const classes = [
     ...buttonVariantClasses.destructive.split(' '),
+    ...badgeVariantClasses.default.split(' '),
     ...badgeVariantClasses.destructive.split(' '),
     'bg-background', 'text-destructive', 'bg-destructive/10', 'text-destructive/90', 'border-destructive/30',
     'aria-invalid:border-destructive', 'border', 'border-input-border',
@@ -63,7 +72,7 @@ try {
       ...(themed ? [`@import "./${directory}/themes/senler.css";`] : []),
     ].join('\n'), { base: root, onDependency() {} })
     const styles = compiler.build(classes)
-    assertThemeContrast(styles, themed ? 'Senler' : 'base')
+    assertThemeContrast(styles, themed ? 'Senler' : 'base', badgeVariantClasses)
     const css = postcss.parse(styles)
     const rules = []
     css.walkRules(rule => rules.push(rule))
@@ -96,9 +105,9 @@ try {
         `${selector} must use ${variable}, including state and opacity variants`)
     }
 
-    for (const componentClasses of [buttonVariantClasses.destructive, badgeVariantClasses.destructive]) {
-      assert.match(componentClasses, /(?:^|\s)hover:bg-destructive-hover\//)
-    }
+    assert.match(buttonVariantClasses.destructive, /(?:^|\s)hover:bg-destructive-hover\//)
+    assert.match(badgeVariantClasses.default, /(?:^|\s)hover:bg-badge-primary-hover(?:\s|$)/)
+    assert.match(badgeVariantClasses.destructive, /(?:^|\s)hover:bg-badge-destructive-hover(?:\s|$)/)
     assert.ok(rules.some(rule => rule.selector.includes('dark\\:hover\\:bg-destructive-hover')
       && rule.selector.includes(':hover')), 'The destructive button must retain its explicit dark hover')
   }

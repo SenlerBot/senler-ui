@@ -187,6 +187,20 @@ try {
   assert.match(shellMarkup, /Custom header/u)
   assert.match(shellMarkup, /Content/u)
 
+  const header = renderToStaticMarkup(React.createElement(loaded.appShell.AppHeader, {
+    breadcrumbs: [
+      { id: 'projects', label: 'Projects', href: '/projects' },
+      { id: 'current', label: 'Current project', href: '/current' },
+    ],
+    labels: { breadcrumbs: 'Page trail' },
+    renderLink,
+  }))
+  assert.match(header, /<nav aria-label="Page trail"/u)
+  assert.match(header, /<ol\b/u)
+  assert.match(header, /<a\b[^>]*href="\/projects"[^>]*>Projects<\/a>/u)
+  assert.match(header, /<span\b[^>]*title="Current project"[^>]*aria-current="page"[^>]*>Current project<\/span>/u)
+  assert.doesNotMatch(header, /href="\/current"/u)
+
   const primitiveMarkup = renderToStaticMarkup(
     React.createElement(
       loaded.appShell.SidebarProvider,

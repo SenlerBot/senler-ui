@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode } from 'react';
+import { cloneElement, createElement, isValidElement, useId, useMemo, type ComponentProps, type ComponentType, type ReactNode } from 'react';
 import { Check, ChevronDown, XIcon } from 'lucide-react';
 import ReactSelect, {
   components as reactSelectComponents,
@@ -8,6 +8,7 @@ import ReactSelect, {
   type MultiValueRemoveProps,
   type OptionProps,
   type Props as ReactSelectProps,
+  type ValueContainerProps,
 } from 'react-select';
 import ReactAsyncSelect, {
   type AsyncProps as ReactAsyncSelectProps,
@@ -38,6 +39,7 @@ type ReactSelectClassNames<OptionType, IsMulti extends boolean> =
   ReactSelectProps<OptionType, IsMulti, GroupBase<OptionType>>['classNames'];
 
 type SearchableSelectOwnProps = {
+  'aria-describedby'?: string;
   dropdownIndicator?: boolean;
   error?: boolean;
   helperText?: ReactNode;
@@ -69,7 +71,7 @@ function buildSearchableSelectClassNames<
   OptionType,
   IsMulti extends boolean,
 >(
-  error: boolean | undefined,
+  invalid: SearchableSelectProps<OptionType, IsMulti>['aria-invalid'],
   classNames: ReactSelectClassNames<OptionType, IsMulti>,
 ): ReactSelectClassNames<OptionType, IsMulti> {
   return {
@@ -81,12 +83,12 @@ function buildSearchableSelectClassNames<
     container: (state) => cn('w-full', classNames?.container?.(state)),
     control: (state) =>
       cn(
-        'min-h-10 rounded-md border border-input bg-background text-sm transition-colors',
-        'focus-within:border-primary',
-        state.isDisabled
-          ? 'cursor-not-allowed opacity-50'
-          : 'cursor-text',
-        error ? 'border-destructive focus-within:border-destructive' : null,
+        'min-h-10 rounded-md border bg-background text-sm transition-colors',
+        invalid && invalid !== 'false'
+          ? 'input-error-ring'
+          : 'border-input-border focus-within:input-focus-ring',
+        // react-select sets cursor: default on controls and options even in unstyled mode.
+        state.isDisabled ? 'cursor-not-allowed! opacity-50' : 'cursor-pointer!',
         classNames?.control?.(state),
       ),
     dropdownIndicator: (state) =>
@@ -144,11 +146,11 @@ function buildSearchableSelectClassNames<
       ),
     option: (state) =>
       cn(
-        'relative cursor-pointer rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors',
+        'relative rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors',
         state.isSelected || state.isFocused
           ? 'bg-accent/50 text-accent-foreground'
           : 'text-popover-foreground',
-        state.isDisabled ? 'cursor-not-allowed opacity-50' : null,
+        state.isDisabled ? 'cursor-not-allowed! opacity-50' : 'cursor-pointer!',
         classNames?.option?.(state),
       ),
     placeholder: (state) =>
@@ -157,7 +159,10 @@ function buildSearchableSelectClassNames<
       cn('text-foreground', classNames?.singleValue?.(state)),
     valueContainer: (state) =>
       cn(
-        'flex min-h-10 flex-1 items-center gap-1 px-3 py-1',
+        'flex min-h-10 flex-1 items-center gap-1 px-3 py-1 [&_input]:cursor-[inherit]',
+        !state.isDisabled && state.selectProps.menuIsOpen && state.selectProps.isSearchable
+          ? 'cursor-text'
+          : null,
         classNames?.valueContainer?.(state),
       ),
   };
@@ -219,13 +224,44 @@ function SearchableSelectMultiValueRemove<
   );
 }
 
-function buildSearchableSelectComponents<
+type SelectValueContainerProps<Option, IsMulti extends boolean> =
+  ValueContainerProps<Option, IsMulti, GroupBase<Option>>;
+
+function withFieldDescription<Option, IsMulti extends boolean>(
+  Container: ComponentType<SelectValueContainerProps<Option, IsMulti>>,
+) {
+  return function FieldValueContainer(props: SelectValueContainerProps<Option, IsMulti> & {
+    selectProps: { 'aria-describedby'?: string };
+  }) {
+    const description = props.selectProps['aria-describedby'];
+    if (!description) return <Container {...props} />;
+
+    // Both the searchable input and the read-only combobox live in this slot.
+    // Preserve react-select's own placeholder/live-region ID and the shape of custom children.
+    function describeInput(child: ReactNode) {
+      if (!isValidElement<ComponentProps<'input'>>(child) || child.props.role !== 'combobox') return child;
+      return cloneElement(child, {
+        'aria-describedby': [child.props['aria-describedby'], description].filter(Boolean).join(' '),
+      });
+    }
+
+    if (Array.isArray(props.children)) {
+      // react-select passes the value and the input as separate, positional children.
+      return createElement(Container, props, ...props.children.map(describeInput));
+    }
+    return <Container {...props}>{describeInput(props.children)}</Container>;
+  };
+}
+
+function useSearchableSelectComponents<
   OptionType,
   IsMulti extends boolean,
 >(
   dropdownIndicator: boolean | undefined,
   components: SearchableSelectProps<OptionType, IsMulti>['components'],
 ) {
+  const Container = components?.ValueContainer ?? reactSelectComponents.ValueContainer;
+  const ValueContainer = useMemo(() => withFieldDescription<OptionType, IsMulti>(Container), [Container]);
   return {
     ClearIndicator: SearchableSelectClearIndicator,
     DropdownIndicator: dropdownIndicator
@@ -235,13 +271,30 @@ function buildSearchableSelectComponents<
     MultiValueRemove: SearchableSelectMultiValueRemove,
     Option: SearchableSelectOption,
     ...components,
+    ValueContainer,
   } satisfies SearchableSelectProps<OptionType, IsMulti>['components'];
+}
+
+function useFieldIds(
+  inputId: string | undefined,
+  helperText: ReactNode,
+  externalDescription: string | undefined,
+) {
+  const generatedId = useId();
+  const helperId = helperText != null && typeof helperText !== 'boolean' && helperText !== ''
+    ? `${generatedId}-helper` : undefined;
+  return {
+    inputId: inputId || generatedId,
+    helperId,
+    describedBy: [externalDescription, helperId].filter(Boolean).join(' ') || undefined,
+  };
 }
 
 function SearchableSelectField({
   children,
   error,
   helperText,
+  helperId,
   inputId,
   label,
   wrapperProps,
@@ -249,6 +302,7 @@ function SearchableSelectField({
   children: ReactNode;
   error?: boolean;
   helperText?: ReactNode;
+  helperId?: string;
   inputId?: string;
   label?: ReactNode;
   wrapperProps?: ComponentProps<'div'>;
@@ -263,9 +317,9 @@ function SearchableSelectField({
 
       {children}
 
-      {error && helperText ? <FieldError>{helperText}</FieldError> : null}
-      {!error && helperText ? (
-        <FieldDescription className='mt-1.5'>{helperText}</FieldDescription>
+      {error && helperId ? <FieldError id={helperId}>{helperText}</FieldError> : null}
+      {!error && helperId ? (
+        <FieldDescription id={helperId} className='mt-1.5'>{helperText}</FieldDescription>
       ) : null}
     </div>
   );
@@ -289,27 +343,30 @@ export function SearchableSelect<
   wrapperProps,
   ...props
 }: SearchableSelectProps<OptionType, IsMulti>) {
+  const invalid = error || props['aria-invalid'];
+  const field = useFieldIds(inputId, helperText, props['aria-describedby']);
+  const selectComponents = useSearchableSelectComponents<OptionType, IsMulti>(dropdownIndicator, components);
   return (
     <SearchableSelectField
       error={error}
       helperText={helperText}
-      inputId={inputId}
+      helperId={field.helperId}
+      inputId={field.inputId}
       label={label}
       wrapperProps={wrapperProps}
     >
       <ReactSelect
-        aria-invalid={error || undefined}
-        classNames={buildSearchableSelectClassNames(error, classNames)}
-        components={buildSearchableSelectComponents(
-          dropdownIndicator,
-          components,
-        )}
-        inputId={inputId}
+        {...props}
+        aria-invalid={invalid}
+        aria-describedby={field.describedBy}
+        aria-errormessage={props['aria-errormessage'] ?? (error ? field.helperId : undefined)}
+        classNames={buildSearchableSelectClassNames(invalid, classNames)}
+        components={selectComponents}
+        inputId={field.inputId}
         loadingMessage={loadingMessage ?? getLoadingMessage}
         noOptionsMessage={noOptionsMessage ?? getNoOptionsMessage}
         placeholder={placeholder ?? searchableSelectDefaults.placeholder}
         unstyled={unstyled ?? true}
-        {...props}
       />
     </SearchableSelectField>
   );
@@ -333,27 +390,30 @@ export function AsyncSearchableSelect<
   wrapperProps,
   ...props
 }: AsyncSearchableSelectProps<OptionType, IsMulti>) {
+  const invalid = error || props['aria-invalid'];
+  const field = useFieldIds(inputId, helperText, props['aria-describedby']);
+  const selectComponents = useSearchableSelectComponents<OptionType, IsMulti>(dropdownIndicator, components);
   return (
     <SearchableSelectField
       error={error}
       helperText={helperText}
-      inputId={inputId}
+      helperId={field.helperId}
+      inputId={field.inputId}
       label={label}
       wrapperProps={wrapperProps}
     >
       <ReactAsyncSelect
-        aria-invalid={error || undefined}
-        classNames={buildSearchableSelectClassNames(error, classNames)}
-        components={buildSearchableSelectComponents(
-          dropdownIndicator,
-          components,
-        )}
-        inputId={inputId}
+        {...props}
+        aria-invalid={invalid}
+        aria-describedby={field.describedBy}
+        aria-errormessage={props['aria-errormessage'] ?? (error ? field.helperId : undefined)}
+        classNames={buildSearchableSelectClassNames(invalid, classNames)}
+        components={selectComponents}
+        inputId={field.inputId}
         loadingMessage={loadingMessage ?? getLoadingMessage}
         noOptionsMessage={noOptionsMessage ?? getNoOptionsMessage}
         placeholder={placeholder ?? searchableSelectDefaults.placeholder}
         unstyled={unstyled ?? true}
-        {...props}
       />
     </SearchableSelectField>
   );

@@ -26,6 +26,7 @@ const externalPackages = [
   'lucide-react',
   'next-themes',
   'prism-react-renderer',
+  'prismjs',
   'react-day-picker',
   'react-select',
   'sonner',
@@ -41,6 +42,7 @@ function isExternal(id: string) {
     id.startsWith('@radix-ui/') ||
     id.startsWith('date-fns/') ||
     id.startsWith('next-themes/') ||
+    id.startsWith('prismjs/') ||
     id.startsWith('react-day-picker/') ||
     id.startsWith('react-select/') ||
     id.startsWith('react/') ||

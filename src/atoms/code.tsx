@@ -1,9 +1,18 @@
 import * as React from 'react';
-import { Highlight, type PrismTheme } from 'prism-react-renderer';
+import { Highlight, Prism, type PrismTheme } from 'prism-react-renderer';
+import extendedPrism from 'prismjs';
+import 'prismjs/components/prism-markup-templating.js';
+import 'prismjs/components/prism-php.js';
+import 'prismjs/components/prism-ruby.js';
+import 'prismjs/components/prism-csharp.js';
 import { cn } from '../lib/utils';
+
+// React owns the highlighted markup. Prism must not scan and rewrite the page.
+extendedPrism.manual = true;
 
 interface CodeBlockProps
   extends Partial<React.ComponentProps<typeof Highlight>> {
+  /** @deprecated Pass formatted text to code. This callback is never invoked. */
   formatData?: (value: string) => void;
 }
 
@@ -11,10 +20,13 @@ function CodeBlock({
   theme = defaultTheme,
   language = 'json',
   code = '',
-  ...props
+  prism,
 }: CodeBlockProps) {
+  const requestedLanguage = language.toLowerCase();
+  const syntax = requestedLanguage === 'node' && !prism?.languages.node ? 'javascript' : requestedLanguage;
+  const highlighter = prism ?? (Prism.languages[syntax] ? Prism : extendedPrism);
   return (
-    <Highlight code={code} language={language} theme={theme} {...props}>
+    <Highlight code={code} language={syntax} theme={theme} prism={highlighter}>
       {({ className, style, tokens, getLineProps, getTokenProps }) => (
         <pre
           className={cn(
@@ -53,37 +65,37 @@ const defaultTheme = {
     {
       types: ['keyword', 'control', 'directive', 'unit'],
       style: {
-        color: '#8F2CE7',
+        color: 'var(--code-keyword)',
       },
     },
     {
       types: ['string', 'char', 'template-string', 'attr-value'],
       style: {
-        color: '#006656',
+        color: 'var(--code-string)',
       },
     },
     {
       types: ['number', 'boolean', 'constant'],
       style: {
-        color: '#1F66A3',
+        color: 'var(--code-number)',
       },
     },
     {
       types: ['function', 'builtin'],
       style: {
-        color: '#B5500B',
+        color: 'var(--code-function)',
       },
     },
     {
       types: ['tag', 'selector', 'attr-name'],
       style: {
-        color: '#8F2CE7',
+        color: 'var(--code-keyword)',
       },
     },
     {
       types: ['variable', 'property'],
       style: {
-        color: '#C24100',
+        color: 'var(--code-property)',
       },
     },
     {
@@ -95,7 +107,7 @@ const defaultTheme = {
     {
       types: ['class-name', 'maybe-class-name'],
       style: {
-        color: '#1F66A3',
+        color: 'var(--code-number)',
       },
     },
   ],

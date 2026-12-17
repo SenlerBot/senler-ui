@@ -1,6 +1,11 @@
 :root {
   --background: hsl(0 0% 100%);
   --foreground: hsl(222.2 84% 4.9%);
+  --code-keyword: #7123b8;
+  --code-string: #005e50;
+  --code-number: #1c5688;
+  --code-function: #92410a;
+  --code-property: #a23800;
 
   --card: hsl(0 0% 100%);
   --card-foreground: hsl(222.2 84% 4.9%);
@@ -10,6 +15,8 @@
 
   --primary: hsl(199 98% 44%);
   --primary-foreground: hsl(210 40% 98%);
+  --badge-primary: #0075ab;
+  --badge-destructive: var(--destructive-text);
 
   --secondary: hsl(210 40% 96.1%);
   --secondary-foreground: hsl(222.2 47.4% 11.2%);
@@ -46,6 +53,11 @@
 .dark {
   --background: hsl(222.2 84% 4.9%);
   --foreground: hsl(210 40% 98%);
+  --code-keyword: #d2a6ff;
+  --code-string: #7edbc2;
+  --code-number: #8ac8ff;
+  --code-function: #ffc078;
+  --code-property: #ffb489;
 
   --card: hsl(222.2 84% 4.9%);
   --card-foreground: hsl(210 40% 98%);
@@ -55,6 +67,8 @@
 
   --primary: hsl(210 40% 98%);
   --primary-foreground: hsl(222.2 47.4% 11.2%);
+  --badge-primary: var(--primary);
+  --badge-destructive: var(--destructive);
 
   --secondary: hsl(217.2 32.6% 17.5%);
   --secondary-foreground: hsl(210 40% 98%);
@@ -95,6 +109,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-badge-primary: var(--badge-primary);
+  --color-badge-primary-hover: color-mix(in srgb, var(--badge-primary) 90%, black);
+  --color-badge-destructive: var(--badge-destructive);
+  --color-badge-destructive-hover: color-mix(in srgb, var(--badge-destructive) 90%, black);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

@@ -7,7 +7,7 @@ function Spinner({ className, 'aria-label': ariaLabel = 'Loading', ...props }: R
     <Loader2Icon
       role='status'
       aria-label={ariaLabel}
-      className={cn('size-4 animate-spin text-primary', className)}
+      className={cn('size-4 animate-spin text-primary motion-reduce:animate-none', className)}
       {...props}
     />
   );

@@ -41,6 +41,7 @@ export interface SidebarContextValue {
   openMobile: boolean;
   setOpenMobile: SidebarStateSetter;
   isMobile: boolean;
+  mobileWidth: string;
   toggleSidebar: () => void;
   labels: Required<SidebarLabels>;
 }
@@ -210,9 +211,10 @@ export function SidebarProvider({
     openMobile,
     setOpenMobile,
     isMobile,
+    mobileWidth,
     toggleSidebar,
     labels: resolvedLabels,
-  }), [isMobile, open, openMobile, resolvedLabels, setOpen, setOpenMobile, state, toggleSidebar]);
+  }), [isMobile, mobileWidth, open, openMobile, resolvedLabels, setOpen, setOpenMobile, state, toggleSidebar]);
   const sidebarStyle: SidebarCssProperties = {
     ...style,
     '--sidebar-width': width,
@@ -261,12 +263,14 @@ export function Sidebar({
 }: SidebarProps) {
   const {
     isMobile,
+    mobileWidth,
     state,
     openMobile,
     setOpenMobile,
     labels: providerLabels,
   } = useSidebar();
   const resolvedLabels = { ...providerLabels, ...labels };
+  const mobileOpener = React.useRef<HTMLElement | null>(null);
 
   if (collapsible === 'none') {
     return (
@@ -285,6 +289,11 @@ export function Sidebar({
   }
 
   if (isMobile) {
+    // The sheet is portalled outside the provider's CSS scope.
+    const sheetStyle: SidebarCssProperties = {
+      '--sidebar-width-mobile': mobileWidth,
+      ...props.style,
+    };
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
@@ -292,12 +301,24 @@ export function Sidebar({
           data-slot='sidebar'
           data-mobile='true'
           className={cn(
-            'w-(--sidebar-width-mobile) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden',
+            'w-(--sidebar-width-mobile) max-w-full bg-sidebar p-0 text-sidebar-foreground sm:max-w-full [&>button]:hidden',
             innerClassName,
             className,
           )}
           side={side}
           {...props}
+          style={sheetStyle}
+          onOpenAutoFocus={() => {
+            mobileOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          }}
+          onCloseAutoFocus={(event) => {
+            const opener = mobileOpener.current;
+            mobileOpener.current = null;
+            if (opener?.isConnected && document.activeElement === document.body) {
+              event.preventDefault();
+              opener.focus({ preventScroll: true });
+            }
+          }}
         >
           <SheetHeader className='sr-only'>
             <SheetTitle>{resolvedLabels.title}</SheetTitle>
@@ -615,6 +636,7 @@ export function SidebarMenuButton({
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const Comp = asChild ? Slot : 'button';
   const { isMobile, state, setOpenMobile } = useSidebar();
+  const [tooltipOpen, setTooltipOpen] = React.useState(false);
   const handleClick = React.useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event);
     if (asChild && isMobile && !event.defaultPrevented) {
@@ -634,20 +656,16 @@ export function SidebarMenuButton({
     />
   );
 
-  if (!tooltip) {
+  const tooltipProps = typeof tooltip === 'string' ? { children: tooltip } : tooltip;
+  if (!tooltipProps) {
     return button;
   }
 
-  const tooltipProps = typeof tooltip === 'string' ? { children: tooltip } : tooltip;
+  const tooltipHidden = tooltipProps.hidden ?? (state !== 'collapsed' || isMobile);
   return (
-    <Tooltip>
+    <Tooltip open={!tooltipHidden && tooltipOpen} onOpenChange={(open) => setTooltipOpen(open && !tooltipHidden)}>
       <TooltipTrigger asChild>{button}</TooltipTrigger>
-      <TooltipContent
-        side='right'
-        align='center'
-        hidden={state !== 'collapsed' || isMobile}
-        {...tooltipProps}
-      />
+      {!tooltipHidden && <TooltipContent side='right' align='center' {...tooltipProps} />}
     </Tooltip>
   );
 }

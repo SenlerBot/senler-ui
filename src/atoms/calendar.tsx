@@ -109,13 +109,9 @@ function Calendar({
           'group/day relative aspect-square h-full w-full select-none p-0 text-center font-medium [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md',
           defaultClassNames.day
         ),
-        range_start: cn('rounded-l-md bg-accent', defaultClassNames.range_start),
+        range_start: cn('rounded-l-md', defaultClassNames.range_start),
         range_middle: cn('rounded-none', defaultClassNames.range_middle),
-        range_end: cn('rounded-r-md bg-accent', defaultClassNames.range_end),
-        today: cn(
-          'rounded-md bg-accent text-accent-foreground data-[selected=true]:rounded-none',
-          defaultClassNames.today
-        ),
+        range_end: cn('rounded-r-md', defaultClassNames.range_end),
         outside: cn(
           'text-muted-foreground aria-selected:text-muted-foreground',
           defaultClassNames.outside
@@ -183,6 +179,7 @@ function CalendarDayButton({
       variant="ghost"
       size="icon"
       data-day={day.date.toLocaleDateString()}
+      data-today={modifiers.today || undefined}
       data-selected-single={
         modifiers.selected &&
         !modifiers.range_start &&
@@ -193,7 +190,13 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        'flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-end=true]:bg-accent data-[range-end=true]:text-accent-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent/50 data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md data-[range-start=true]:bg-accent data-[range-start=true]:text-accent-foreground data-[selected-single=true]:bg-accent data-[selected-single=true]:text-accent-foreground dark:hover:text-accent-foreground group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 [&>span]:text-xs [&>span]:opacity-70',
+        'relative flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 font-normal leading-none',
+        'data-today:after:absolute data-today:after:bottom-0.5 data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current',
+        'data-[selected-single=true]:bg-input-focus/20 data-[selected-single=true]:font-semibold data-[selected-single=true]:text-foreground',
+        'data-[range-start=true]:rounded-l-md data-[range-start=true]:bg-input-focus/20 data-[range-start=true]:font-semibold data-[range-start=true]:text-foreground',
+        'data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-input-focus/10 data-[range-middle=true]:text-foreground',
+        'data-[range-end=true]:rounded-r-md data-[range-end=true]:bg-input-focus/20 data-[range-end=true]:font-semibold data-[range-end=true]:text-foreground',
+        'focus-visible:z-10 focus-visible:ring-[3px] [&>span]:text-xs [&>span]:opacity-70',
         defaultClassNames.day,
         className
       )}

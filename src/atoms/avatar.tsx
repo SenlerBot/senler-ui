@@ -81,6 +81,8 @@ export function getAvatarColorClassName(
   ];
 }
 
+const avatarGraphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+
 export function getAvatarInitial(value: string | null | undefined): string {
   const normalized = value?.trim();
 
@@ -88,7 +90,7 @@ export function getAvatarInitial(value: string | null | undefined): string {
     return '?';
   }
 
-  return Array.from(normalized)[0]?.toLocaleUpperCase() ?? '?';
+  return avatarGraphemes.segment(normalized).containing(0)?.segment.toLocaleUpperCase() ?? '?';
 }
 
 export type AvatarRootProps = React.ComponentProps<
